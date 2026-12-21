@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "../ui/Reveal";
 import Eyebrow from "./Eyebrow";
 
@@ -46,12 +47,12 @@ export default function CustomerEvidenceSection() {
                 </li>
               ))}
             </ol>
-            <button
-              type="button"
-              className="mt-6 rounded-lg border border-slate-300 px-6 py-3 text-sm font-semibold text-brand-dark transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:text-brand"
+            <Link
+              href="/resources/global-payroll-guide"
+              className="mt-6 inline-block rounded-lg border border-slate-300 px-6 py-3 text-sm font-semibold text-brand-dark transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:text-brand"
             >
               Download the guide
-            </button>
+            </Link>
           </div>
         </Reveal>
       </div>
