@@ -21,7 +21,7 @@ const roleTabs = [
     title: "Get reconciliation-ready payroll costs.",
     description:
       "Review payroll cost summaries, cross-entity exports and reconciliation support without waiting on manual reporting cycles.",
-    image: "/images/home/finance-teams.png",
+    image: "/images/finance-teams/totals-scope.png",
     badges: ["Reconciled", "Exported"],
   },
   {
@@ -30,7 +30,7 @@ const roleTabs = [
     title: "Keep employee data payroll-ready.",
     description:
       "Coordinate employee records, absence and time inputs feeding payroll, with clear visibility into what's pending each cycle.",
-    image: "/images/home/hr-teams.png",
+    image: "/images/hr-teams/operating-reality.png",
     badges: ["Synced", "Pending"],
   },
   {
@@ -39,7 +39,7 @@ const roleTabs = [
     title: "See payroll status without chasing updates.",
     description:
       "Get a consistent, cross-jurisdiction view of payroll status, controls and outstanding approvals across the organization.",
-    image: "/images/home/business-leaders.png",
+    image: "/images/business-leaders/leadership-operating-reality.png",
     badges: ["On track", "Reviewed"],
   },
   {
@@ -47,7 +47,7 @@ const roleTabs = [
     label: "Employees",
     title: "Give employees secure self-service.",
     description: "Let employees securely access applicable payslips, payroll history and payroll documents on their own.",
-    image: "/images/home/employees.png",
+    image: "/images/employee-access/1.png",
     badges: ["Payslip ready", "Available"],
   },
 ];

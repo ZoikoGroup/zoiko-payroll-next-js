@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "../ui/Reveal";
 import ArrowLink from "../ui/ArrowLink";
 import Eyebrow from "./Eyebrow";
@@ -54,12 +55,12 @@ export default function PricingResourcesSection() {
                 </li>
               ))}
             </ul>
-            <button
-              type="button"
-              className="bg-brand-gradient mt-auto w-full rounded-lg px-6 py-3 text-sm font-semibold text-white shadow-md shadow-brand/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/40"
+            <Link
+              href="/pricing"
+              className="bg-brand-gradient mt-auto block w-full rounded-lg px-6 py-3 text-center text-sm font-semibold text-white shadow-md shadow-brand/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/40"
             >
               How pricing works
-            </button>
+            </Link>
           </Reveal>
 
           <div className="flex h-full flex-col gap-6">
