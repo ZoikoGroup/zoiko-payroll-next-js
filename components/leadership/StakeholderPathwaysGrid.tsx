@@ -27,7 +27,7 @@ const pathwaysData: PathwayCard[] = [
     title: "Security / privacy / risk",
     description: "Controls and procurement evidence.",
     linkLabel: "Trust and Security →",
-    linkHref: "/trust-security",
+    linkHref: "/product/security",
   },
   {
     title: "Procurement / legal",

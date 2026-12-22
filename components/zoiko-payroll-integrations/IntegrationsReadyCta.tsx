@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 
 export default function IntegrationsReadyCta() {
@@ -86,12 +87,11 @@ export default function IntegrationsReadyCta() {
             Explore integrations
           </button>
 
-          <button
-            type="button"
+          <Link href="/book-a-demo"
             className="inline-flex items-center justify-center rounded-lg border border-white/30 px-6 py-3 font-['Inter'] text-sm font-bold leading-6 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10 active:translate-y-0"
           >
             Book a demo
-          </button>
+          </Link>
         </div>
       </div>
     </section>

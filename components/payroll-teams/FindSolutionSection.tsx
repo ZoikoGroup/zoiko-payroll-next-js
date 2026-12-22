@@ -121,7 +121,7 @@ export default function FindSolutionSection() {
                   onChange={(event) =>
                     setAnswers((current) => ({ ...current, [question.id]: event.target.value }))
                   }
-                  className="mt-3 w-full rounded-lg border border-slate-200 bg-gray-100 px-3 py-2.5 text-sm leading-5 text-slate-900 transition-colors duration-200 hover:border-slate-300 focus:border-blue-600 focus:outline-none"
+                  className="mt-3 w-full scroll-mt-40 rounded-lg border border-slate-200 bg-gray-100 px-3 py-2.5 text-sm leading-5 text-slate-900 transition-colors duration-200 hover:border-slate-300 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 >
                   {question.options.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -143,12 +143,12 @@ export default function FindSolutionSection() {
               <p className="mt-1.5 text-xs leading-5 text-gray-700">Why: {route.why}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link
-                href="#find-your-solution"
+              <a
+                href="#jurisdictions"
                 className="flex min-h-11 items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-all duration-200 hover:-translate-y-0.5"
               >
                 Edit answers
-              </Link>
+              </a>
               <Link
                 href={route.href === "/solutions/payroll-teams" ? "/solutions" : route.href}
                 className="flex min-h-11 items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-all duration-200 hover:-translate-y-0.5"

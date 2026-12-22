@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -10,6 +11,7 @@ interface TopicCard {
   tags: string[];
   imageSrc: string;
   linkText: string;
+  href: string;
 }
 
 const topicsData: TopicCard[] = [
@@ -20,6 +22,7 @@ const topicsData: TopicCard[] = [
     tags: ["Cutoffs", "Cadence"],
     imageSrc: "/images/country-guides/payroll-cycle.png",
     linkText: "Browse cycle guidance",
+    href: "/product/payroll-processing",
   },
   {
     title: "Taxes & contributions",
@@ -28,6 +31,7 @@ const topicsData: TopicCard[] = [
     tags: ["Withholding", "Social insurance"],
     imageSrc: "/images/country-guides/taxes-contributions.png",
     linkText: "Browse tax guidance",
+    href: "/payroll-operations/calculations",
   },
   {
     title: "Payslips & filings",
@@ -36,6 +40,7 @@ const topicsData: TopicCard[] = [
     tags: ["Payslips", "Filings"],
     imageSrc: "/images/country-guides/payslips-filings.png",
     linkText: "Browse filing guidance",
+    href: "/payroll-operations/records-and-reports",
   },
   {
     title: "Payments",
@@ -44,6 +49,7 @@ const topicsData: TopicCard[] = [
     tags: ["Banking", "FX context"],
     imageSrc: "/images/country-guides/payments.png",
     linkText: "Browse Payment guidance",
+    href: "/payroll-operations/payments-orchestration",
   },
   {
     title: "Year-end",
@@ -52,6 +58,7 @@ const topicsData: TopicCard[] = [
     tags: ["Reconciliation", "Annual forms"],
     imageSrc: "/images/country-guides/year-end.png",
     linkText: "Browse year end guidance",
+    href: "/payroll-operations/close-and-audit",
   },
   {
     title: "Employer Set-up",
@@ -60,6 +67,7 @@ const topicsData: TopicCard[] = [
     tags: ["Registration", "Authorities"],
     imageSrc: "/images/country-guides/employer-setup.png",
     linkText: "Browse set-up guidance",
+    href: "/global-payroll/payroll-requirements",
   },
 ];
 
@@ -125,10 +133,10 @@ export default function PopularPayrollTopicsSection() {
 
               {/* Link Footer */}
               <div className="pt-4 border-t border-slate-100 mt-4 text-right">
-                <button className="text-[11px] font-bold text-[#0A8FD0] hover:text-[#076BA0] transition-colors inline-flex items-center gap-1 group">
+                <Link href={topic.href} className="text-[11px] font-bold text-[#0A8FD0] hover:text-[#076BA0] transition-colors inline-flex items-center gap-1 group">
                   <span>{topic.linkText}</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                </button>
+                </Link>
               </div>
             </div>
           ))}

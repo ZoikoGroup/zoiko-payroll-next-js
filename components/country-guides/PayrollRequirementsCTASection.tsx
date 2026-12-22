@@ -1,24 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
+import EmailForm from "@/components/ui/EmailForm";
 
 export default function PayrollRequirementsCTASection() {
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    businessEmail: "",
-    jurisdiction: "United States",
-    workforceRange: "1-200",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle form submission logic
-    console.log("Form Submitted:", formData);
-  };
-
   return (
     <section className="w-full bg-[#F8FAFC] py-12 px-4 sm:px-6 lg:px-8 text-[#0F172A]">
       <div className="max-w-6xl mx-auto">
@@ -53,37 +40,34 @@ export default function PayrollRequirementsCTASection() {
             {/* Right Column: Lead Form Card */}
             <div className="lg:col-span-6 flex justify-center lg:justify-end">
               <div className="w-full max-w-md bg-white rounded-2xl p-6 sm:p-7 shadow-2xl space-y-4 text-[#0F172A]">
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <EmailForm
+                  to="sales@zoikopayroll.com"
+                  subject="Payroll requirements inquiry"
+                  className="space-y-4"
+                >
                   {/* First Name & Last Name */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-[#07243B] block">
+                      <label htmlFor="firstName" className="text-[11px] font-bold text-[#07243B] block">
                         First name
                       </label>
                       <input
                         type="text"
-                        placeholder=""
-                        value={formData.firstName}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            firstName: e.target.value,
-                          })
-                        }
+                        id="firstName"
+                        name="firstName"
+                        required
                         className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-[#07243B] focus:outline-none focus:ring-1 focus:ring-[#0A8FD0] focus:border-[#0A8FD0] transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-[#07243B] block">
+                      <label htmlFor="lastName" className="text-[11px] font-bold text-[#07243B] block">
                         Last name
                       </label>
                       <input
                         type="text"
-                        placeholder=""
-                        value={formData.lastName}
-                        onChange={(e) =>
-                          setFormData({ ...formData, lastName: e.target.value })
-                        }
+                        id="lastName"
+                        name="lastName"
+                        required
                         className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-[#07243B] focus:outline-none focus:ring-1 focus:ring-[#0A8FD0] focus:border-[#0A8FD0] transition-all"
                       />
                     </div>
@@ -91,19 +75,14 @@ export default function PayrollRequirementsCTASection() {
 
                   {/* Business Email */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-[#07243B] block">
+                    <label htmlFor="businessEmail" className="text-[11px] font-bold text-[#07243B] block">
                       Business email
                     </label>
                     <input
                       type="email"
-                      placeholder=""
-                      value={formData.businessEmail}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          businessEmail: e.target.value,
-                        })
-                      }
+                      id="businessEmail"
+                      name="businessEmail"
+                      required
                       className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-[#07243B] focus:outline-none focus:ring-1 focus:ring-[#0A8FD0] focus:border-[#0A8FD0] transition-all"
                     />
                   </div>
@@ -111,18 +90,13 @@ export default function PayrollRequirementsCTASection() {
                   {/* Jurisdiction & Workforce Range */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-[#07243B] block">
+                      <label htmlFor="jurisdiction" className="text-[11px] font-bold text-[#07243B] block">
                         Jurisdiction of interest
                       </label>
                       <div className="relative">
                         <select
-                          value={formData.jurisdiction}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              jurisdiction: e.target.value,
-                            })
-                          }
+                          id="jurisdiction"
+                          name="jurisdiction"
                           className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-[#07243B] font-semibold appearance-none pr-8 focus:outline-none focus:ring-1 focus:ring-[#0A8FD0] cursor-pointer"
                         >
                           <option value="United States">United States</option>
@@ -136,18 +110,13 @@ export default function PayrollRequirementsCTASection() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-[#07243B] block">
+                      <label htmlFor="workforceRange" className="text-[11px] font-bold text-[#07243B] block">
                         Workforce range
                       </label>
                       <div className="relative">
                         <select
-                          value={formData.workforceRange}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              workforceRange: e.target.value,
-                            })
-                          }
+                          id="workforceRange"
+                          name="workforceRange"
                           className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-[#07243B] font-semibold appearance-none pr-8 focus:outline-none focus:ring-1 focus:ring-[#0A8FD0] cursor-pointer"
                         >
                           <option value="1-200">1-200</option>
@@ -172,7 +141,7 @@ export default function PayrollRequirementsCTASection() {
                   >
                     Check jurisdiction coverage
                   </button>
-                </form>
+                </EmailForm>
               </div>
             </div>
           </div>

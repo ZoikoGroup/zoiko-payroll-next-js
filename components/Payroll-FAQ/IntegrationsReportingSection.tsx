@@ -14,7 +14,7 @@ interface IntegrationFAQItem {
   linkHref?: string;
 }
 
-const integrationsFaqData: IntegrationFAQItem[] = [
+export const integrationsFaqData: IntegrationFAQItem[] = [
   {
     id: 1,
     question: "What systems does Zoiko Payroll integrate with?",

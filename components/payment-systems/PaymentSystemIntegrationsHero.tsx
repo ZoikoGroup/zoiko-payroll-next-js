@@ -152,19 +152,25 @@ export default function PaymentSystemIntegrationsHero() {
                 </div>
 
                 {/* Submit Action */}
-                <button
-                  type="button"
-                  className="w-full py-3 rounded-lg text-xs font-semibold text-white bg-[#0A8FD0] hover:bg-[#087DB7] transition-colors shadow-xs"
+                <a
+                  href="#fit-and-availability"
+                  className="block w-full text-center py-3 rounded-lg text-xs font-semibold text-white bg-[#0A8FD0] hover:bg-[#087DB7] transition-colors shadow-xs"
                 >
                   Check fit and availability
-                </button>
+                </a>
 
                 {/* Form Sub-note Callout */}
                 <div className="bg-[#EBF5FC] rounded-lg p-3 flex items-start gap-2 text-[11px] text-slate-600">
                   <Info className="w-3.5 h-3.5 text-[#0A8FD0] shrink-0 mt-0.5" />
                   <span>
-                    Not listed? Submit a fit request — we never collect bank
-                    details or credentials in this form.
+                    Not listed?{" "}
+                    <Link
+                      href="/contact"
+                      className="font-semibold text-[#0A8FD0] underline"
+                    >
+                      Submit a fit request
+                    </Link>{" "}
+                    — we never collect bank details or credentials in this form.
                   </span>
                 </div>
               </div>

@@ -143,7 +143,7 @@ export default function ComparePlansSection() {
   };
 
   return (
-    <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-white text-[#07243B]">
+    <section id="compare-plans" className="scroll-mt-20 w-full py-16 px-4 sm:px-6 lg:px-8 bg-white text-[#07243B]">
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Header Block */}
         <div className="space-y-3">
@@ -210,13 +210,13 @@ export default function ComparePlansSection() {
 
         {/* See Full Feature Comparison Link */}
         <div className="text-center pt-2">
-          <button className="text-xs sm:text-sm font-bold text-[#0A78C3] hover:underline inline-flex items-center gap-1 cursor-pointer">
+          <a href="#full-feature-comparison" className="text-xs sm:text-sm font-bold text-[#0A78C3] hover:underline inline-flex items-center gap-1 cursor-pointer">
             See full feature comparison ↓
-          </button>
+          </a>
         </div>
 
         {/* Full Feature Comparison Accordion Section */}
-        <div className="space-y-4 pt-6">
+        <div id="full-feature-comparison" className="scroll-mt-20 space-y-4 pt-6">
           <div className="flex items-center justify-between pb-2 border-b border-slate-200/80">
             <h3 className="text-sm sm:text-base font-extrabold text-[#07243B]">
               Full feature comparison

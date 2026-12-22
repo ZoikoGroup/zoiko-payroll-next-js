@@ -29,7 +29,7 @@ export default function ReadyToGoFurther() {
           {/* Buttons */}
           <div className="flex w-full flex-wrap items-start justify-center gap-3.5 pt-3">
             <Link
-              href="#workflow"
+              href="/zoiko-payroll-product-tour"
               className="flex items-center justify-center rounded-lg bg-gradient-to-r from-[#3FA9E0] to-[#0E75B5] px-6 py-3 shadow-[0px_1px_2px_0px_rgba(10,46,75,0.06)] transition-opacity hover:opacity-90"
             >
               <span className="text-center font-['Inter'] text-sm font-bold leading-6 text-white">
@@ -38,7 +38,7 @@ export default function ReadyToGoFurther() {
             </Link>
 
             <Link
-              href="/contact"
+              href="/book-a-demo"
               className="flex items-center justify-center rounded-lg border border-white/30 px-6 py-3 transition-colors hover:bg-white/10"
             >
               <span className="text-center font-['Inter'] text-sm font-bold leading-6 text-white">

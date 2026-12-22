@@ -25,20 +25,20 @@ export const metadata: Metadata = {
 export default function PayrollTeamsPage() {
   return (
     <>
-      {/* 1 */} <HeroSection />
-      {/* 2 */} <FrictionSection />
-      {/* 3 */} <HandoffsSection />
-      {/* 4 */} <ControlCenterSection />
-      {/* 5 */} <InputReadinessSection />
-      {/* 6 */} <ExceptionSection />
-      {/* 7 */} <ReviewApprovalSection />
-      {/* 8 */} <CompletionSection />
-      {/* 9 */} <IntegrationHealthSection />
-      {/* 10 */} <RoleArchitectureSection />
-      {/* 11 */} <ImplementationSection />
-      {/* 12 */} <FindSolutionSection />
-      {/* 13 */} <FaqSection />
-      {/* 14 */} <CtaSection />
+      <HeroSection />
+      <FrictionSection />
+      <HandoffsSection />
+      <ControlCenterSection />
+      <InputReadinessSection />
+      <ExceptionSection />
+      <ReviewApprovalSection />
+      <CompletionSection />
+      <IntegrationHealthSection />
+      <RoleArchitectureSection />
+      <ImplementationSection />
+      <FindSolutionSection />
+      <FaqSection />
+      <CtaSection />
     </>
   );
 }

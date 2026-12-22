@@ -2,22 +2,45 @@
 
 import React, { useState } from "react";
 import { Search } from "lucide-react";
+import { pricingFaqsInCategories, searchPricingFaq } from "./pricing-faq-search";
 
 const quickFilterPills = [
-  "Plans",
-  "Worker-Months",
-  "Implementation",
-  "Multi-jurisdiction",
-  "Upgrades",
-  "Taxes & billing",
-  "Enterprise",
+  { label: "Plans", categories: ["Plans FAQ", "Plan Capacity FAQ"] },
+  { label: "Worker-Months", categories: ["Billable Worker-Month (BWM)"] },
+  { label: "Implementation", categories: ["Implementation Pricing FAQ"] },
+  {
+    label: "Multi-jurisdiction",
+    categories: ["Multi-entity & Multi-jurisdiction FAQ"],
+  },
+  { label: "Upgrades", categories: ["Upgrades FAQ"] },
+  {
+    label: "Taxes & billing",
+    categories: ["Tax & Filing Pricing FAQ", "Billing and Payment Terms FAQ"],
+  },
+  {
+    label: "Enterprise",
+    categories: [
+      "Enterprise Contracts & SLAs FAQ",
+      "Enterprise Procurement & Compliance FAQ",
+    ],
+  },
 ];
 
 export default function PricingFaqsHeroSection() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [submitted, setSubmitted] = useState("");
+  const [activePill, setActivePill] = useState<string | null>(null);
+
+  const pill = quickFilterPills.find(({ label }) => label === activePill);
+  const heading = pill?.label ?? submitted;
+  const results = pill
+    ? pricingFaqsInCategories(pill.categories)
+    : searchPricingFaq(submitted);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setActivePill(null);
+    setSubmitted(searchQuery.trim());
   };
 
   return (
@@ -58,9 +81,13 @@ export default function PricingFaqsHeroSection() {
               <Search className="w-4 h-4 stroke-[2.5]" />
             </div>
             <input
-              type="text"
+              type="search"
+              aria-label="Search pricing questions"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                if (e.target.value.trim() === "") setSubmitted("");
+              }}
               placeholder="Search pricing questions — e.g. Billable Worker-Month, upgrade, taxes"
               className="w-full py-2 text-xs sm:text-sm text-[#07243B] bg-transparent focus:outline-none font-medium placeholder:text-slate-400"
             />
@@ -75,14 +102,67 @@ export default function PricingFaqsHeroSection() {
 
         {/* Quick Filter Pills */}
         <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-          {quickFilterPills.map((pill, idx) => (
+          {quickFilterPills.map(({ label }) => (
             <button
-              key={idx}
-              className="px-4 py-2 rounded-full bg-[#FFFFFF1A] hover:bg-white/20 text-white text-xs font-bold border border-[#FFFFFF4D] transition-colors backdrop-blur-xs cursor-pointer"
+              key={label}
+              type="button"
+              aria-pressed={activePill === label}
+              onClick={() => {
+                setActivePill(activePill === label ? null : label);
+                setSearchQuery("");
+                setSubmitted("");
+              }}
+              className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors backdrop-blur-xs cursor-pointer ${
+                activePill === label
+                  ? "bg-white text-[#07243B] border-white"
+                  : "bg-[#FFFFFF1A] hover:bg-white/20 text-white border-[#FFFFFF4D]"
+              }`}
             >
-              {pill}
+              {label}
             </button>
           ))}
+        </div>
+
+        {/* Search and category results */}
+        <div role="status" className={heading === "" ? "hidden" : undefined}>
+          {heading !== "" && (
+            <div className="max-w-2xl mx-auto rounded-2xl bg-white text-left text-[#07243B] shadow-xl overflow-hidden">
+              <p className="px-5 py-3 bg-[#E9F0F6] text-xs font-bold break-words">
+                {results.length} {results.length === 1 ? "result" : "results"}{" "}
+                for “{heading}”
+              </p>
+              {results.length > 0 ? (
+                <ul
+                  tabIndex={0}
+                  aria-label="Matching questions"
+                  className="max-h-96 overflow-y-auto divide-y divide-slate-200"
+                >
+                  {results.map((result) => (
+                    <li key={result.question} className="px-5 py-4 space-y-1.5">
+                      <p className="text-[11px] text-slate-500 font-medium">
+                        {result.category}
+                      </p>
+                      <h2 className="text-sm font-bold">{result.question}</h2>
+                      <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                        {result.answer}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="px-5 py-4 text-sm text-slate-600">
+                  No matching questions. Try a different word, or{" "}
+                  <a
+                    href="/zoiko-payroll-contact"
+                    className="font-bold text-[#0A78C3] hover:underline"
+                  >
+                    contact us
+                  </a>
+                  .
+                </p>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Bottom Disclaimer Notice */}

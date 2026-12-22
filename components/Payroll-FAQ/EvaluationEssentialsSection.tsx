@@ -14,7 +14,7 @@ interface EvaluationItem {
   linkHref?: string;
 }
 
-const evaluationData: EvaluationItem[] = [
+export const evaluationData: EvaluationItem[] = [
   {
     id: 1,
     question: "What is Zoiko Payroll?",

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ArrowRight } from "lucide-react";
+import { REGION_EVENT } from "./guide-links";
 
 interface RegionData {
   region: string;
@@ -93,10 +94,18 @@ export default function BrowseByRegionSection() {
 
               {/* Link Footer */}
               <div className="p-4 pt-2 bg-white border-t border-slate-100">
-                <button className="w-full text-left text-[11px] font-bold text-[#0A8FD0] hover:text-[#076BA0] transition-colors flex items-center justify-between group">
+                <a
+                  href="#all-guides"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent(REGION_EVENT, { detail: item.region }),
+                    )
+                  }
+                  className="w-full text-left text-[11px] font-bold text-[#0A8FD0] hover:text-[#076BA0] transition-colors flex items-center justify-between group"
+                >
                   <span>{item.linkText}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </button>
+                </a>
               </div>
             </div>
           ))}

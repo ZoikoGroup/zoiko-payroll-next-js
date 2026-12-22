@@ -15,7 +15,7 @@ const stepsData: GovernanceStep[] = [
     stepNumber: 1,
     title: "Trust and Security",
     description: "Security controls and governance. Verified trust information and policies.",
-    linkHref: "/trust-security",
+    linkHref: "/product/security",
   },
   {
     stepNumber: 2,

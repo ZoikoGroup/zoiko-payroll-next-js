@@ -77,10 +77,10 @@ export default function PlanFitNavigatorSection() {
 
               {/* Action Buttons */}
               <div className="space-y-3 pt-2">
-                <button className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#2E9BDD] via-[#0F5688] to-[#0A3D63] hover:bg-[#2375b0] text-white text-xs sm:text-sm font-bold shadow-md transition-colors cursor-pointer">
+                <a href="https://app.zoikopayroll.com/login" className="block text-center w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#2E9BDD] via-[#0F5688] to-[#0A3D63] hover:bg-[#2375b0] text-white text-xs sm:text-sm font-bold shadow-md transition-colors cursor-pointer">
                   Choose Core
-                </button>
-                <Link href="/contact" className="w-full py-3 px-4 rounded-xl hover:bg-slate-750 text-slate-200 border border-[#FFFFFF59] text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                </a>
+                <Link href="/contact" className="block text-center w-full py-3 px-4 rounded-xl hover:bg-slate-750 text-slate-200 border border-[#FFFFFF59] text-xs sm:text-sm font-bold transition-colors cursor-pointer">
                   Talk to Payroll Sales
                 </Link>
               </div>

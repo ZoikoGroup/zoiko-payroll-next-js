@@ -14,7 +14,7 @@ interface SecurityFAQItem {
   linkHref?: string;
 }
 
-const securityFaqData: SecurityFAQItem[] = [
+export const securityFaqData: SecurityFAQItem[] = [
   {
     id: 1,
     question: "Where can I review security and trust information?",

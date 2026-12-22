@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 
 interface PlanFeature {
@@ -20,7 +21,9 @@ interface PricingPlan {
   features: PlanFeature[];
   isRecommended?: boolean;
   buttonText: string;
+  buttonHref: string;
   secondaryButtonText: string;
+  secondaryButtonHref: string;
 }
 
 const pricingPlans: PricingPlan[] = [
@@ -45,7 +48,9 @@ const pricingPlans: PricingPlan[] = [
       { text: "Guided Payroll Assist" },
     ],
     buttonText: "Choose Core",
+    buttonHref: "https://app.zoikopayroll.com/login",
     secondaryButtonText: "See Core features",
+    secondaryButtonHref: "#compare-plans",
   },
   {
     name: "Professional",
@@ -69,7 +74,9 @@ const pricingPlans: PricingPlan[] = [
       { text: "Limited API - 1 parallel-run workspace - priority support" },
     ],
     buttonText: "Start 30-Day Evaluation",
+    buttonHref: "https://app.zoikopayroll.com/login",
     secondaryButtonText: "Choose Professional",
+    secondaryButtonHref: "https://app.zoikopayroll.com/login",
   },
   {
     name: "Business",
@@ -92,7 +99,9 @@ const pricingPlans: PricingPlan[] = [
       { text: "Multiple parallel runs - premium support" },
     ],
     buttonText: "Talk to Payroll Sales",
+    buttonHref: "/contact",
     secondaryButtonText: "Explore Business",
+    secondaryButtonHref: "#compare-plans",
   },
   {
     name: "Enterprise",
@@ -116,9 +125,32 @@ const pricingPlans: PricingPlan[] = [
       { text: "Dedicated implementation & contracted SLA" },
     ],
     buttonText: "Contact Enterprise Sales",
+    buttonHref: "/contact",
     secondaryButtonText: "Request a Demo",
+    secondaryButtonHref: "/book-a-demo",
   },
 ];
+
+/** Plain anchor for in-page and platform links, client-side navigation for site pages. */
+function PlanAction({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className: string;
+  children: React.ReactNode;
+}) {
+  return href.startsWith("/") ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  );
+}
 
 export default function FourPlansSection() {
   return (
@@ -253,18 +285,22 @@ export default function FourPlansSection() {
 
               {/* Action Buttons */}
               <div className="space-y-2.5 pt-6 mt-6 border-t border-slate-100">
-                <button
-                  className={`w-full py-3 px-4 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                <PlanAction
+                  href={plan.buttonHref}
+                  className={`block text-center w-full py-3 px-4 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                     plan.isRecommended
                       ? "bg-gradient-to-r from-[#2E9BDD] via-[#0F5688] to-[#0A3D63] hover:bg-[#2375b0] text-white shadow-md"
                       : "bg-gradient-to-r from-[#2E9BDD] via-[#0F5688] to-[#0A3D63] hover:bg-[#051a2c] text-white"
                   }`}
                 >
                   {plan.buttonText}
-                </button>
-                <button className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#07243B] text-xs font-bold transition-colors cursor-pointer">
+                </PlanAction>
+                <PlanAction
+                  href={plan.secondaryButtonHref}
+                  className="block text-center w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#07243B] text-xs font-bold transition-colors cursor-pointer"
+                >
                   {plan.secondaryButtonText}
-                </button>
+                </PlanAction>
               </div>
             </div>
           ))}

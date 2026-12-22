@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import EmailForm from "../ui/EmailForm";
 
 export default function MediaPressPanel() {
   return (
@@ -60,16 +61,23 @@ export default function MediaPressPanel() {
             Press inquiry
           </h3>
 
-          <div className="mt-1.5 flex flex-col">
+          <EmailForm
+            to="press@zoikopayroll.com"
+            subject="Press inquiry"
+            className="mt-1.5 flex flex-col"
+          >
             {/* Row 1 */}
             <div className="flex flex-col gap-3.5 sm:flex-row">
               {/* Name */}
               <div className="flex-1 pb-4">
-                <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+                <label htmlFor="press-name" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                   Name <span className="text-[#9d174d]">*</span>
                 </label>
 
                 <input
+                  id="press-name"
+                  name="name"
+                  required
                   type="text"
                   className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm outline-none focus:border-[#0099e5]"
                 />
@@ -77,11 +85,14 @@ export default function MediaPressPanel() {
 
               {/* Work Email */}
               <div className="flex-1 pb-4">
-                <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+                <label htmlFor="press-email" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                   Work email <span className="text-[#9d174d]">*</span>
                 </label>
 
                 <input
+                  id="press-email"
+                  name="email"
+                  required
                   type="email"
                   className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm outline-none focus:border-[#0099e5]"
                 />
@@ -92,12 +103,15 @@ export default function MediaPressPanel() {
             <div className="flex flex-col gap-3.5 sm:flex-row">
               {/* Publication */}
               <div className="flex-1 pb-4">
-                <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+                <label htmlFor="press-publication" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                   Publication / organization{" "}
                   <span className="text-[#9d174d]">*</span>
                 </label>
 
                 <input
+                  id="press-publication"
+                  name="publication"
+                  required
                   type="text"
                   className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm outline-none focus:border-[#0099e5]"
                 />
@@ -105,11 +119,13 @@ export default function MediaPressPanel() {
 
               {/* Role */}
               <div className="flex-1 pb-4">
-                <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+                <label htmlFor="press-role" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                   Role
                 </label>
 
                 <select
+                  id="press-role"
+                  name="role"
                   defaultValue=""
                   className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#103653] outline-none focus:border-[#0099e5]"
                 >
@@ -129,11 +145,14 @@ export default function MediaPressPanel() {
             <div className="flex flex-col gap-3.5 sm:flex-row">
               {/* Inquiry Topic */}
               <div className="flex-1 pb-4">
-                <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+                <label htmlFor="press-topic" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                   Inquiry topic <span className="text-[#9d174d]">*</span>
                 </label>
 
                 <select
+                  id="press-topic"
+                  name="topic"
+                  required
                   defaultValue=""
                   className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#103653] outline-none focus:border-[#0099e5]"
                 >
@@ -150,11 +169,13 @@ export default function MediaPressPanel() {
 
               {/* Deadline */}
               <div className="flex-1 pb-4">
-                <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+                <label htmlFor="press-deadline" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                   Deadline
                 </label>
 
                 <input
+                  id="press-deadline"
+                  name="deadline"
                   type="text"
                   placeholder="Only if genuine editorial deadline"
                   className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#4f4f4f] placeholder:text-[#6f6f6f] outline-none focus:border-[#0099e5]"
@@ -164,11 +185,14 @@ export default function MediaPressPanel() {
 
             {/* Message */}
             <div className="pb-2">
-              <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+              <label htmlFor="press-message" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                 Message <span className="text-[#9d174d]">*</span>
               </label>
 
               <textarea
+                id="press-message"
+                name="message"
+                required
                 rows={4}
                 maxLength={1500}
                 placeholder="Max 1500 characters"
@@ -178,11 +202,13 @@ export default function MediaPressPanel() {
 
             {/* Embargo */}
             <div className="pt-4">
-              <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+              <label htmlFor="press-embargo" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                 Embargo / confidential note
               </label>
 
               <input
+                id="press-embargo"
+                name="embargo"
                 type="text"
                 className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm outline-none focus:border-[#0099e5]"
               />
@@ -198,12 +224,12 @@ export default function MediaPressPanel() {
 
             {/* Submit */}
             <button
-              type="button"
+              type="submit"
               className="w-full rounded-lg bg-gradient-to-r from-[#38bdf8] to-[#0099e5] p-3 font-['Arial'] text-sm font-bold text-white shadow-[0px_1px_2px_0px_rgba(10,46,75,0.06)] transition-opacity hover:opacity-90"
             >
               Send press inquiry
             </button>
-          </div>
+          </EmailForm>
         </div>
       </div>
     </div>

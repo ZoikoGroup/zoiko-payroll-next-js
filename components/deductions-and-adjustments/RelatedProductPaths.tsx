@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const cards = [
   {
@@ -7,6 +8,7 @@ const cards = [
     description:
       "See how deductions and adjustments flow into a payroll cycle.",
     link: "Explore Payroll Processing →",
+    href: "/product/payroll-processing",
     image: "/images/deductions-and-adjustments/processing.png",
   },
   {
@@ -14,6 +16,7 @@ const cards = [
     description:
       "Understand how finalization and sign-off integrate where supported.",
     link: "Explore Approvals →",
+    href: "/product/payroll-approvals",
     image: "/images/deductions-and-adjustments/approvals.png",
   },
   {
@@ -21,6 +24,7 @@ const cards = [
     description:
       "See how change history surfaces in traceable payroll records.",
     link: "Explore Records and Reports →",
+    href: "/product/reporting",
     image: "/images/deductions-and-adjustments/reports.png",
   },
 ];
@@ -88,9 +92,12 @@ export default function RelatedProductPaths() {
 
                 {/* Link */}
                 <div className="w-full">
-                  <span className="font-['Inter'] text-xs font-bold leading-5 text-color-azure-43">
+                  <Link
+                    href={card.href}
+                    className="font-['Inter'] text-xs font-bold leading-5 text-color-azure-43 hover:underline"
+                  >
                     {card.link}
-                  </span>
+                  </Link>
                 </div>
               </div>
             </div>

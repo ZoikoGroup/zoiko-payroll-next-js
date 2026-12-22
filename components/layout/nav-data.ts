@@ -20,7 +20,7 @@ export const navItems: NavItem[] = [
       { label: "Employee payroll records", href: "/product/employee-payroll-records" },
       { label: "Deductions and adjustments", href: "/deductions-and-adjustments" },
       { label: "Reporting", href: "/product/reporting" },
-      { label: "Integrations", href: "/integrations" },
+      { label: "Integrations", href: "/product/integrations" },
       { label: "Implementation", href: "/product/implementation" },
       { label: "Security", href: "/product/security" },
       { label: "Pricing", href: "/pricing" },

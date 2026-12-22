@@ -23,18 +23,18 @@ export const metadata: Metadata = {
 export default function FinanceTeamsPage() {
   return (
     <>
-      {/* 1 */} <HeroSection />
-      {/* 2 */} <OperatingRealitySection />
-      {/* 3 */} <ResponsibilitySection />
-      {/* 4 */} <OversightCenterSection />
-      {/* 5 */} <TotalsScopeSection />
-      {/* 6 */} <VarianceSection />
-      {/* 7 */} <ReconciliationSection />
-      {/* 8 */} <MaterialChangeSection />
-      {/* 9 */} <IntegrationsSection />
-      {/* 10 */} <AuditEvidenceSection />
-      {/* 11 */} <FaqSection />
-      {/* 12 */} <CtaSection />
+      <HeroSection />
+      <OperatingRealitySection />
+      <ResponsibilitySection />
+      <OversightCenterSection />
+      <TotalsScopeSection />
+      <VarianceSection />
+      <ReconciliationSection />
+      <MaterialChangeSection />
+      <IntegrationsSection />
+      <AuditEvidenceSection />
+      <FaqSection />
+      <CtaSection />
     </>
   );
 }

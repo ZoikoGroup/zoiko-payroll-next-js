@@ -79,7 +79,7 @@ const routingRows: RoutingRow[] = [
   {
     question: "Security / assurance evidence",
     routeTo: "Trust & Security",
-    href: "/trust-security",
+    href: "/product/security",
   },
   {
     question: "Procurement / DPA execution",

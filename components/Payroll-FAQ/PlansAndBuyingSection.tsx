@@ -14,7 +14,7 @@ interface FAQItem {
   linkHref?: string;
 }
 
-const faqData: FAQItem[] = [
+export const faqData: FAQItem[] = [
   {
     id: 1,
     question: "Where can I find pricing?",

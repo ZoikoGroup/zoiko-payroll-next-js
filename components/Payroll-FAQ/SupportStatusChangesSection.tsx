@@ -14,7 +14,7 @@ interface SupportFAQItem {
   linkHref?: string;
 }
 
-const supportFaqData: SupportFAQItem[] = [
+export const supportFaqData: SupportFAQItem[] = [
   {
     id: 1,
     question: "How do I get help with an existing Zoiko Payroll account?",

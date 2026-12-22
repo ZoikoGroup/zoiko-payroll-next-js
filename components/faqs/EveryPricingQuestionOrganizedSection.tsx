@@ -38,7 +38,7 @@ const filterPills = [
   "Procurement",
 ];
 
-const categoryBlocks: CategoryBlock[] = [
+export const categoryBlocks: CategoryBlock[] = [
   {
     categoryTitle: "Plans FAQ",
     itemCount: "6 questions · 6 answers",
@@ -627,7 +627,7 @@ interface CancellationFaqItem {
   answer: string;
 }
 
-const cancellationFaqs: CancellationFaqItem[] = [
+export const cancellationFaqs: CancellationFaqItem[] = [
   {
     question: "Can I cancel Zoiko Payroll?",
     answer:

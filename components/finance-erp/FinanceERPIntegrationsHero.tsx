@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface StatItem {
   value: string;
@@ -88,12 +89,12 @@ export default function FinanceERPIntegrationsHero() {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#2C8FD1] to-[#0B4C78] hover:bg-[#087ab3] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer">
+              <a href="#supported-systems" className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-gradient-to-r from-[#2C8FD1] to-[#0B4C78] hover:bg-[#087ab3] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer">
                 Check your finance system 
-              </button>
-              <button className="px-5 py-3 rounded-xl bg-transparent border border-slate-400/50 hover:bg-white/5 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              </a>
+              <Link href="/contact" className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-transparent border border-slate-400/50 hover:bg-white/5 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
                 Talk to an integration specialist
-              </button>
+              </Link>
             </div>
           </div>
 

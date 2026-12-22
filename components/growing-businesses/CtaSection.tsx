@@ -24,7 +24,7 @@ export default function CtaSection() {
                   Book a demo
                 </Link>
                 <Link
-                  href="#find-your-solution"
+                  href="/solutions"
                   className="flex min-h-11 items-center justify-center rounded-[3px] border border-white/30 px-6 py-3 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white/60"
                 >
                   Find your solution

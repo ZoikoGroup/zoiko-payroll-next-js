@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import EmailForm from "../ui/EmailForm";
 
 export default function GeneralInquiryPanel() {
   return (
@@ -42,16 +43,23 @@ export default function GeneralInquiryPanel() {
             Send a general inquiry
           </h3>
 
-          <div className="mt-1.5 flex flex-col">
+          <EmailForm
+            to="hello@zoikopayroll.com"
+            subject="General inquiry"
+            className="mt-1.5 flex flex-col"
+          >
             {/* Name + Email */}
             <div className="flex flex-col gap-3.5 sm:flex-row">
               {/* Name */}
               <div className="flex-1 pb-4">
-                <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+                <label htmlFor="general-name" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                   Name <span className="text-[#9d174d]">*</span>
                 </label>
 
                 <input
+                  id="general-name"
+                  name="name"
+                  required
                   type="text"
                   className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#103653] outline-none focus:border-[#0099e5]"
                 />
@@ -59,11 +67,14 @@ export default function GeneralInquiryPanel() {
 
               {/* Email */}
               <div className="flex-1 pb-4">
-                <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+                <label htmlFor="general-email" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                   Email <span className="text-[#9d174d]">*</span>
                 </label>
 
                 <input
+                  id="general-email"
+                  name="email"
+                  required
                   type="email"
                   className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#103653] outline-none focus:border-[#0099e5]"
                 />
@@ -72,11 +83,13 @@ export default function GeneralInquiryPanel() {
 
             {/* Organization */}
             <div className="pb-4">
-              <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+              <label htmlFor="general-organization" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                 Organization
               </label>
 
               <input
+                id="general-organization"
+                name="organization"
                 type="text"
                 className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#103653] outline-none focus:border-[#0099e5]"
               />
@@ -84,11 +97,14 @@ export default function GeneralInquiryPanel() {
 
             {/* Topic */}
             <div className="pb-4 pt-4">
-              <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+              <label htmlFor="general-topic" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                 Topic <span className="text-[#9d174d]">*</span>
               </label>
 
               <select
+                id="general-topic"
+                name="topic"
+                required
                 defaultValue=""
                 className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#103653] outline-none focus:border-[#0099e5]"
               >
@@ -105,11 +121,14 @@ export default function GeneralInquiryPanel() {
 
             {/* Message */}
             <div className="pb-6 pt-4">
-              <label className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
+              <label htmlFor="general-message" className="mb-1.5 block font-['Inter'] text-xs font-bold uppercase leading-5 tracking-tight text-[#103653]">
                 Message <span className="text-[#9d174d]">*</span>
               </label>
 
               <textarea
+                id="general-message"
+                name="message"
+                required
                 rows={4}
                 maxLength={1500}
                 placeholder="Max 1500 characters"
@@ -129,12 +148,12 @@ export default function GeneralInquiryPanel() {
 
             {/* Submit */}
             <button
-              type="button"
+              type="submit"
               className="mt-4 w-full rounded-lg bg-gradient-to-r from-[#38bdf8] to-[#0099e5] p-3 font-['Arial'] text-sm font-bold text-white shadow-[0px_1px_2px_0px_rgba(10,46,75,0.06)] transition-opacity hover:opacity-90"
             >
               Send general inquiry
             </button>
-          </div>
+          </EmailForm>
         </div>
       </div>
     </div>

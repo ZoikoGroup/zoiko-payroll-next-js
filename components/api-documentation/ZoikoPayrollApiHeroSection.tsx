@@ -47,7 +47,7 @@ export default function ZoikoPayrollApiHeroSection() {
               <button className="bg-gradient-to-r from-[#3EA3E0] to-[#0B4573] hover:bg-[#087bb5] text-white text-xs font-semibold px-6 py-3.5 rounded-xl shadow-md transition-colors cursor-pointer">
                 Explore API documentation
               </button>
-              <Link href="/integrations" className="border border-slate-500/80 hover:border-slate-300 text-white text-xs font-semibold px-6 py-3.5 rounded-xl transition-colors cursor-pointer backdrop-blur-xs">
+              <Link href="/product/integrations" className="border border-slate-500/80 hover:border-slate-300 text-white text-xs font-semibold px-6 py-3.5 rounded-xl transition-colors cursor-pointer backdrop-blur-xs">
                 View integration use cases
               </Link>
             </div>

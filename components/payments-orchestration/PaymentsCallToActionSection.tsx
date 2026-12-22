@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 import { ArrowRight } from "lucide-react";
 
@@ -26,19 +27,19 @@ export default function PaymentsCallToActionSection() {
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-          <button className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#2C8FD1] to-[#0B4C78] hover:bg-[#0863A1] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer">
+          <Link href="/book-a-demo" className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-gradient-to-r from-[#2C8FD1] to-[#0B4C78] hover:bg-[#0863A1] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer">
             Book a demo
-          </button>
-          <button className="px-6 py-3 rounded-xl bg-transparent hover:bg-white/10 border border-slate-400/50 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          </Link>
+          <Link href="https://app.zoikopayroll.com/login" className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-transparent hover:bg-white/10 border border-slate-400/50 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
             Start free trial
-          </button>
+          </Link>
         </div>
 
         {/* Secondary Sub-link */}
         <div className="pt-2 text-xs sm:text-sm text-slate-300 font-medium flex items-center justify-center gap-1.5">
           <span>Complex procurement?</span>
           <a
-            href="#talk-to-sales"
+            href="/contact"
             className="text-[#8FB0FF] hover:text-slate-200 font-semibold inline-flex items-center gap-1 transition-colors"
           >
             Talk to sales

@@ -105,7 +105,7 @@ export default function TrustSecurityAuditabilitySection() {
 
         {/* Bottom CTA Button */}
         <div className="flex justify-center pt-2">
-          <Link href="/trust-security" className="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-[#07243B] text-xs sm:text-sm font-semibold transition-colors shadow-2xs cursor-pointer">
+          <Link href="/product/security" className="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-[#07243B] text-xs sm:text-sm font-semibold transition-colors shadow-2xs cursor-pointer">
             Explore Trust and Security
           </Link>
         </div>

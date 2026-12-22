@@ -10,7 +10,7 @@ const cards = [
   {
     title: "Integration health",
     items: ["Direction, source of record and versioned mapping", "Provider and service model disclosed per connector", "Partial failures, retry and support owner tracked"],
-    href: "/integrations",
+    href: "/product/integrations",
     linkText: "Explore Integrations →",
   },
   {

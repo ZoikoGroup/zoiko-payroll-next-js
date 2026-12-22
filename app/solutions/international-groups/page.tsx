@@ -22,17 +22,17 @@ export const metadata: Metadata = {
 export default function InternationalGroupsPage() {
   return (
     <>
-      {/* 1 */} <HeroSection />
-      {/* 2 */} <ConditionsSection />
-      {/* 3 */} <ControlCenterSection />
-      {/* 4 */} <ImplementationSection />
-      {/* 5 */} <ApprovalsSection />
-      {/* 6 */} <ReportingSection />
-      {/* 7 */} <GovernanceSection />
-      {/* 8 */} <CadenceSection />
-      {/* 9 */} <FindSolutionSection />
-      {/* 10 */} <FaqSection />
-      {/* 11 */} <CtaSection />
+      <HeroSection />
+      <ConditionsSection />
+      <ControlCenterSection />
+      <ImplementationSection />
+      <ApprovalsSection />
+      <ReportingSection />
+      <GovernanceSection />
+      <CadenceSection />
+      <FindSolutionSection />
+      <FaqSection />
+      <CtaSection />
     </>
   );
 }

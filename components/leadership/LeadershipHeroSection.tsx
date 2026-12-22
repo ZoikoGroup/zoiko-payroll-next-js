@@ -48,7 +48,7 @@ export default function LeadershipHeroSection() {
 
           {/* Secondary Glassmorphism / Outline Button */}
           <Link
-            href="/trust-security"
+            href="/product/security"
             className="w-full sm:w-auto px-6 py-3 rounded-[8px] bg-[#FFFFFF26] hover:bg-white/30 text-white border border-white/20 font-medium text-sm transition-all text-center backdrop-blur-sm"
           >
             Explore Trust and Security

@@ -90,7 +90,7 @@ export default function TrustIntegrationsProofSection() {
 
           {/* View Integrations Button */}
           <div className="pt-2">
-            <Link href="/integrations" className="px-6 py-2.5 rounded-xl border border-slate-200 bg-white text-[#07243B] font-bold text-xs hover:border-slate-300 hover:bg-slate-50 transition-colors shadow-2xs">
+            <Link href="/product/integrations" className="px-6 py-2.5 rounded-xl border border-slate-200 bg-white text-[#07243B] font-bold text-xs hover:border-slate-300 hover:bg-slate-50 transition-colors shadow-2xs">
               View integrations
             </Link>
           </div>

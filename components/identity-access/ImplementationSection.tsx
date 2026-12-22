@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
+import EmailForm from "@/components/ui/EmailForm";
 
 interface ImplementationStep {
   number: number;
@@ -21,18 +22,6 @@ const steps: ImplementationStep[] = [
 ];
 
 export default function ImplementationSection() {
-  const [formData, setFormData] = useState({
-    provider: "",
-    tenants: "",
-    population: "",
-    workEmail: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle form submission logic
-  };
-
   return (
     <section className="w-full bg-white py-20 px-4 sm:px-6 lg:px-8 text-[#0F172A]">
       <div className="max-w-6xl mx-auto space-y-16">
@@ -91,47 +80,67 @@ export default function ImplementationSection() {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4 max-w-lg">
+            <EmailForm
+              to="sales@zoikopayroll.com"
+              subject="Identity and access custom fit request"
+              className="space-y-4 max-w-lg"
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  placeholder="Provider / directory"
-                  value={formData.provider}
-                  onChange={(e) =>
-                    setFormData({ ...formData, provider: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0A8FD0] transition-colors bg-white"
-                />
-                <input
-                  type="text"
-                  placeholder="Tenants / domains"
-                  value={formData.tenants}
-                  onChange={(e) =>
-                    setFormData({ ...formData, tenants: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0A8FD0] transition-colors bg-white"
-                />
+                <div>
+                  <label htmlFor="provider" className="sr-only">
+                    Provider / directory
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Provider / directory"
+                    id="provider"
+                    name="provider"
+                    required
+                    className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0A8FD0] transition-colors bg-white"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="tenants" className="sr-only">
+                    Tenants / domains
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Tenants / domains"
+                    id="tenants"
+                    name="tenants"
+                    required
+                    className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0A8FD0] transition-colors bg-white"
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  placeholder="Population range"
-                  value={formData.population}
-                  onChange={(e) =>
-                    setFormData({ ...formData, population: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0A8FD0] transition-colors bg-white"
-                />
-                <input
-                  type="email"
-                  placeholder="Work email"
-                  value={formData.workEmail}
-                  onChange={(e) =>
-                    setFormData({ ...formData, workEmail: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0A8FD0] transition-colors bg-white"
-                />
+                <div>
+                  <label htmlFor="population" className="sr-only">
+                    Population range
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Population range"
+                    id="population"
+                    name="population"
+                    required
+                    className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0A8FD0] transition-colors bg-white"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="workEmail" className="sr-only">
+                    Work email
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="Work email"
+                    id="workEmail"
+                    name="workEmail"
+                    required
+                    className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0A8FD0] transition-colors bg-white"
+                  />
+                </div>
               </div>
 
               <button
@@ -140,7 +149,7 @@ export default function ImplementationSection() {
               >
                 Submit fit request
               </button>
-            </form>
+            </EmailForm>
           </div>
 
           {/* Right Column: Image */}

@@ -58,7 +58,7 @@ const systems: SystemCard[] = [
 
 export default function SupportedFinanceERPSystemsSection() {
   return (
-    <section className="w-full bg-[#E9F0F8] py-20 px-4 sm:px-6 lg:px-8 text-[#0F172A]">
+    <section id="supported-systems" className="scroll-mt-20 w-full bg-[#E9F0F8] py-20 px-4 sm:px-6 lg:px-8 text-[#0F172A]">
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Header Block */}
         <div className="text-center space-y-3">

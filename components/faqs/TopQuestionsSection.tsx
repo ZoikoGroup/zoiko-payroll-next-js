@@ -7,7 +7,7 @@ interface QuestionCard {
   answer: string;
 }
 
-const topQuestions: QuestionCard[] = [
+export const topQuestions: QuestionCard[] = [
   {
     question: "How is Zoiko Payroll priced?",
     answer:

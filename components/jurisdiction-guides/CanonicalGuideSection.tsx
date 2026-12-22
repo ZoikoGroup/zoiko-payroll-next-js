@@ -33,8 +33,9 @@ export default function CanonicalGuideSection() {
         </Reveal>
 
         <Reveal
+          id="uk-guide"
           delay={120}
-          className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0px_30px_60px_-26px_rgba(15,45,70,0.22)]"
+          className="mt-8 scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0px_30px_60px_-26px_rgba(15,45,70,0.22)]"
         >
           <p className="border-b border-slate-200 bg-slate-100 px-4 py-3 text-xs leading-4 text-slate-500 sm:px-6">
             Home / Global Payroll / Jurisdiction Guides / United Kingdom

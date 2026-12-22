@@ -24,19 +24,19 @@ export const metadata: Metadata = {
 export default function MidMarketOrganizationsPage() {
   return (
     <>
-      {/* 1 */} <HeroSection />
-      {/* 2 */} <ComplexitySection />
-      {/* 3 */} <ControlCenterSection />
-      {/* 4 */} <FederatedModelSection />
-      {/* 5 */} <StandardizationSection />
-      {/* 6 */} <LifecycleSection />
-      {/* 7 */} <ReportingSection />
-      {/* 8 */} <GuidedRouteSection />
-      {/* 9 */} <CadenceSection />
-      {/* 10 */} <ScopeRoutingSection />
-      {/* 11 */} <ImplementationSection />
-      {/* 12 */} <FaqSection />
-      {/* 13 */} <CtaSection />
+      <HeroSection />
+      <ComplexitySection />
+      <ControlCenterSection />
+      <FederatedModelSection />
+      <StandardizationSection />
+      <LifecycleSection />
+      <ReportingSection />
+      <GuidedRouteSection />
+      <CadenceSection />
+      <ScopeRoutingSection />
+      <ImplementationSection />
+      <FaqSection />
+      <CtaSection />
     </>
   );
 }

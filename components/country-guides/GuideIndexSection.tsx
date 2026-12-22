@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { guideHref, REGION_EVENT } from "./guide-links";
 
 interface GuideItem {
   code: string;
@@ -100,13 +101,24 @@ const guideList: GuideItem[] = [
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 export default function GuideIndexSection() {
-  const [selectedRegions, setSelectedRegions] = useState<string[]>([
-    "Americas",
-  ]);
+  const [selectedRegions, setSelectedRegions] = useState<string[]>([]);
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [selectedFreshness, setSelectedFreshness] = useState<string[]>([]);
   const [selectedTypes, setSelectedTypes] = useState<string[]>(["Country"]);
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
+
+  useEffect(() => {
+    const showRegion = (event: Event) =>
+      setSelectedRegions([(event as CustomEvent<string>).detail]);
+    window.addEventListener(REGION_EVENT, showRegion);
+    return () => window.removeEventListener(REGION_EVENT, showRegion);
+  }, []);
+
+  const visibleGuides = guideList.filter(
+    (item) =>
+      selectedRegions.length === 0 ||
+      selectedRegions.some((region) => item.region.endsWith(`· ${region}`)),
+  );
 
   const toggleFilter = (
     value: string,
@@ -136,7 +148,7 @@ export default function GuideIndexSection() {
   };
 
   return (
-    <section className="relative w-full py-20 px-4 sm:px-6 lg:px-8 text-[#0F172A] overflow-hidden">
+    <section id="all-guides" className="scroll-mt-20 relative w-full py-20 px-4 sm:px-6 lg:px-8 text-[#0F172A] overflow-hidden">
       {/* Background Pattern Image */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-30">
         <Image
@@ -327,9 +339,21 @@ export default function GuideIndexSection() {
 
             {/* Guides Index List */}
             <div className="bg-white border border-slate-200/80 rounded-2xl divide-y divide-slate-100 overflow-hidden shadow-2xs">
-              {guideList.map((item, idx) => (
+              {visibleGuides.length === 0 && (
+                <p role="status" className="p-6 text-center text-xs sm:text-sm text-slate-500 font-medium">
+                  No guides for this region are listed here yet.{" "}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRegions([])}
+                    className="font-bold text-[#0A8FD0] hover:underline"
+                  >
+                    Show all regions
+                  </button>
+                </p>
+              )}
+              {visibleGuides.map((item) => (
                 <div
-                  key={idx}
+                  key={item.code}
                   className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/60 transition-colors"
                 >
                   {/* Country Info */}
@@ -364,10 +388,10 @@ export default function GuideIndexSection() {
                     </span>
 
                     <div className="flex items-center gap-4 pt-1 sm:pt-0">
-                      <button className="text-[#07243B] hover:text-[#0A8FD0] font-bold transition-colors flex items-center gap-1">
+                      <Link href={guideHref(item.code)} className="text-[#07243B] hover:text-[#0A8FD0] font-bold transition-colors flex items-center gap-1">
                         <span>View guide</span>
                         <ArrowRight className="w-3 h-3" />
-                      </button>
+                      </Link>
                       <Link href="/global-payroll/jurisdiction-coverage" className="text-[#0A8FD0] hover:underline font-semibold text-[11px]">
                         Coverage
                       </Link>

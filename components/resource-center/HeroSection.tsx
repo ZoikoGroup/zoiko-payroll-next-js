@@ -72,8 +72,7 @@ export default function HeroSection() {
 
   return (
     <section
-      id="search"
-      className="relative overflow-hidden py-16 lg:py-20 scroll-mt-24"
+      className="relative overflow-hidden py-16 lg:py-20"
       style={{
         backgroundImage:
           "radial-gradient(at 15% 0%, #164e63 0%, #0f172a 45%, #020617 100%)",
@@ -182,12 +181,13 @@ export default function HeroSection() {
                   aria-hidden="true"
                 />
                 <input
+                  id="search"
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   aria-label="Search payroll knowledge"
                   placeholder="Search payroll knowledge — e.g., MFA setup, France, migration"
-                  className="h-11 w-full rounded-[10px] border border-white/10 bg-white/10 pl-10 pr-4 text-xs leading-5 text-white placeholder:text-slate-300 focus:border-sky-500 focus:outline-none"
+                  className="h-11 w-full scroll-mt-40 rounded-[10px] border border-white/10 bg-white/10 pl-10 pr-4 text-xs leading-5 text-white placeholder:text-slate-300 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                 />
               </div>
 

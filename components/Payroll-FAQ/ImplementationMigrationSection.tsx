@@ -14,7 +14,7 @@ interface MigrationFAQItem {
   linkHref?: string;
 }
 
-const migrationFaqData: MigrationFAQItem[] = [
+export const migrationFaqData: MigrationFAQItem[] = [
   {
     id: 1,
     question: "How do we plan a payroll migration?",

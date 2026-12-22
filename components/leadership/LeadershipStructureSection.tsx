@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 
 interface LeadershipCard {
   initials: string;
@@ -23,7 +22,7 @@ const leadershipCards: LeadershipCard[] = [
     tags: ["Product direction", "Roadmap"],
     bioText: "Approved one-line biography available on the full profile.",
     reviewedDate: "Reviewed Aug 2026",
-    profileHref: "/company/leadership",
+    profileHref: "#product-direction",
   },
   {
     initials: "RT",
@@ -33,7 +32,7 @@ const leadershipCards: LeadershipCard[] = [
     tags: ["Technology", "Reliability"],
     bioText: "Approved one-line biography available on the full profile.",
     reviewedDate: "Reviewed Aug 2026",
-    profileHref: "/company/leadership",
+    profileHref: "#technology",
   },
   {
     initials: "CA",
@@ -43,7 +42,7 @@ const leadershipCards: LeadershipCard[] = [
     tags: ["Operations", "Delivery"],
     bioText: "Approved one-line biography available on the full profile.",
     reviewedDate: "Reviewed Jul 2026",
-    profileHref: "/company/leadership",
+    profileHref: "#payroll-operations",
   },
 ];
 
@@ -133,12 +132,13 @@ export default function LeadershipStructureSection() {
                   <span className="text-[#94A3B8] text-[11px]">
                     {card.reviewedDate}
                   </span>
-                  <Link
+                  <a
                     href={card.profileHref}
                     className="font-semibold text-[#155A8A] hover:text-[#0369A1] transition-colors"
                   >
                     View profile →
-                  </Link>
+                    <span className="sr-only">: {card.name}, {card.role}</span>
+                  </a>
                 </div>
               </div>
             ))}

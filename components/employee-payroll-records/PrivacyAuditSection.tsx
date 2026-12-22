@@ -13,7 +13,10 @@ const timeline = [
 
 export default function PrivacyAuditSection() {
   return (
-    <section className="border-b border-slate-200 bg-white py-16">
+    <section
+      id="audit-timeline"
+      className="scroll-mt-20 border-b border-slate-200 bg-white py-16"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-3xl">
           <Eyebrow>Privacy, audit &amp; support</Eyebrow>

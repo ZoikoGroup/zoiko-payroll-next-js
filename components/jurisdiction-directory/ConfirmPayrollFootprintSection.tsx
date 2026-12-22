@@ -1,28 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
+import EmailForm from "@/components/ui/EmailForm";
 
 export default function ConfirmPayrollFootprintSection() {
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    businessEmail: "",
-    primaryJurisdiction: "",
-    workforceRange: "",
-  });
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Form submission logic
-  };
-
   return (
     <section className="w-full py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto relative rounded-3xl overflow-hidden min-h-[480px] bg-[#07243B] flex items-center">
@@ -68,7 +50,11 @@ export default function ConfirmPayrollFootprintSection() {
                 Check jurisdiction availability
               </h3>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <EmailForm
+                to="sales@zoikopayroll.com"
+                subject="Jurisdiction availability inquiry"
+                className="space-y-4"
+              >
                 {/* First & Last Name */}
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
@@ -83,8 +69,7 @@ export default function ConfirmPayrollFootprintSection() {
                       id="firstName"
                       name="firstName"
                       placeholder="Jordan"
-                      value={formData.firstName}
-                      onChange={handleChange}
+                      required
                       className="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#3D9BD6] focus:bg-white transition-all"
                     />
                   </div>
@@ -101,8 +86,7 @@ export default function ConfirmPayrollFootprintSection() {
                       id="lastName"
                       name="lastName"
                       placeholder="Reyes"
-                      value={formData.lastName}
-                      onChange={handleChange}
+                      required
                       className="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#3D9BD6] focus:bg-white transition-all"
                     />
                   </div>
@@ -121,8 +105,7 @@ export default function ConfirmPayrollFootprintSection() {
                     id="businessEmail"
                     name="businessEmail"
                     placeholder="jordan@company.com"
-                    value={formData.businessEmail}
-                    onChange={handleChange}
+                    required
                     className="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#3D9BD6] focus:bg-white transition-all"
                   />
                 </div>
@@ -141,8 +124,7 @@ export default function ConfirmPayrollFootprintSection() {
                       id="primaryJurisdiction"
                       name="primaryJurisdiction"
                       placeholder="United States"
-                      value={formData.primaryJurisdiction}
-                      onChange={handleChange}
+                      required
                       className="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#3D9BD6] focus:bg-white transition-all"
                     />
                   </div>
@@ -159,8 +141,7 @@ export default function ConfirmPayrollFootprintSection() {
                       id="workforceRange"
                       name="workforceRange"
                       placeholder="1–200"
-                      value={formData.workforceRange}
-                      onChange={handleChange}
+                      required
                       className="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#3D9BD6] focus:bg-white transition-all"
                     />
                   </div>
@@ -175,7 +156,7 @@ export default function ConfirmPayrollFootprintSection() {
                     Book a tailored demonstration
                   </button>
                 </div>
-              </form>
+              </EmailForm>
             </div>
           </div>
         </div>

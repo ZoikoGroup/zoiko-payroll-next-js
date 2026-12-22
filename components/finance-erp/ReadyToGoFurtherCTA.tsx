@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 
 export default function ReadyToGoFurtherCTA() {
@@ -25,12 +26,12 @@ export default function ReadyToGoFurtherCTA() {
 
         {/* CTA Button */}
         <div className="pt-2">
-          <button
-            type="button"
+          <Link
+            href="/contact"
             className="inline-flex items-center justify-center px-6 py-3.5 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#3EA3E0] to-[#0B4573] hover:from-[#097EC7] hover:to-[#075D8F] rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer"
           >
             Talk to an integration specialist
-          </button>
+          </Link>
         </div>
       </div>
     </section>

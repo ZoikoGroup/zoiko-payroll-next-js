@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 
 export default function IntegrationsHero() {
@@ -144,12 +145,11 @@ export default function IntegrationsHero() {
             }`}
             style={{ transitionDelay: "420ms" }}
           >
-            <button
-              type="button"
-              className="font-['Inter'] text-xs font-bold leading-5 text-[#8BD8F8] transition-all duration-200 hover:translate-x-1 hover:text-white"
+            <Link href="/book-a-demo"
+              className="inline-flex items-center justify-center font-['Inter'] text-xs font-bold leading-5 text-[#8BD8F8] transition-all duration-200 hover:translate-x-1 hover:text-white"
             >
               Book a demo →
-            </button>
+            </Link>
           </div>
         </div>
       </div>

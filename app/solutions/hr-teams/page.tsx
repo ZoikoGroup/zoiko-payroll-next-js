@@ -25,20 +25,20 @@ export const metadata: Metadata = {
 export default function HrTeamsPage() {
   return (
     <>
-      {/* 1 */} <HeroSection />
-      {/* 2 */} <StatsBandSection />
-      {/* 3 */} <OperatingRealitySection />
-      {/* 4 */} <ResponsibilitySection />
-      {/* 5 */} <AlignmentCenterSection />
-      {/* 6 */} <ChangeObjectSection />
-      {/* 7 */} <TimingLawSection />
-      {/* 8 */} <ExceptionSection />
-      {/* 9 */} <ReviewApprovalSection />
-      {/* 10 */} <EmployeeRecordsSection />
-      {/* 11 */} <CorrectionsSection />
-      {/* 12 */} <IntegrationsSection />
-      {/* 13 */} <SecuritySection />
-      {/* 14 */} <CtaSection />
+      <HeroSection />
+      <StatsBandSection />
+      <OperatingRealitySection />
+      <ResponsibilitySection />
+      <AlignmentCenterSection />
+      <ChangeObjectSection />
+      <TimingLawSection />
+      <ExceptionSection />
+      <ReviewApprovalSection />
+      <EmployeeRecordsSection />
+      <CorrectionsSection />
+      <IntegrationsSection />
+      <SecuritySection />
+      <CtaSection />
     </>
   );
 }

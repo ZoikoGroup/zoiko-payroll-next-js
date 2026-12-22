@@ -14,7 +14,7 @@ interface GlobalPayrollFAQItem {
   linkHref?: string;
 }
 
-const globalPayrollFaqData: GlobalPayrollFAQItem[] = [
+export const globalPayrollFaqData: GlobalPayrollFAQItem[] = [
   {
     id: 1,
     question: "Does Zoiko Payroll support multiple jurisdictions?",

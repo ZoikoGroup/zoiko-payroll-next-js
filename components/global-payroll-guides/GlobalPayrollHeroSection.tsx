@@ -33,12 +33,12 @@ export default function GlobalPayrollHeroSection() {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link href="/book-a-demo" className="bg-gradient-to-r from-[#3EA3E0] to-[#0B4573] hover:opacity-95 text-white text-xs font-semibold px-5 py-2.5 rounded-lg shadow-sm transition-opacity inline-flex items-center gap-1.5">
+            <Link href="/book-a-demo" className="inline-flex min-h-11 items-center justify-center px-6 py-3 text-sm bg-gradient-to-r from-[#3EA3E0] to-[#0B4573] hover:opacity-95 text-white font-semibold rounded-lg shadow-sm transition-opacity gap-1.5">
               <span>Book a demo</span>
               <span>→</span>
             </Link>
 
-            <Link href="/global-payroll/jurisdiction-coverage" className="bg-[#FFFFFF33] hover:bg-white/5 text-white border border-[#E1E8F0] text-xs font-semibold px-5 py-2.5 rounded-lg transition-colors">
+            <Link href="/global-payroll/jurisdiction-coverage" className="inline-flex min-h-11 items-center justify-center px-6 py-3 text-sm bg-[#FFFFFF33] hover:bg-white/5 text-white border border-[#E1E8F0] font-semibold rounded-lg transition-colors">
               Check jurisdiction availability
             </Link>
           </div>
