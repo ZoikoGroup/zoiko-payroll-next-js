@@ -28,7 +28,7 @@ const serviceModels: ServiceModel[] = [
     attributes:
       "Source-system identity · mapping · freshness · normalization · reconciliation · integration monitoring",
     ctaLabel: "Explore Connected Payroll",
-    href: "/integrations",
+    href: "/product/integrations",
   },
   {
     title: "Partner-Supported Payroll",

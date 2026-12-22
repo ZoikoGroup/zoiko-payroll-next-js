@@ -80,7 +80,7 @@ export default function HeroSection() {
                 </span>
               </Link>
               <Link
-                href="#find-your-solution"
+                href="/solutions"
                 className="flex min-h-11 items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-all duration-200 hover:-translate-y-0.5"
               >
                 Find your solution

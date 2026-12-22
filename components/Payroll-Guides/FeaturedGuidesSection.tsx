@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 
 export default function FeaturedGuidesSection() {
@@ -12,6 +13,7 @@ export default function FeaturedGuidesSection() {
       role: 'General operations',
       reviewedDate: 'Reviewed Jul 2026',
       contextNote: 'Product workflow details: Product Documentation',
+      href: '/resources/documentation',
     },
     {
       type: 'GUIDE',
@@ -23,6 +25,7 @@ export default function FeaturedGuidesSection() {
       role: 'Payroll leader',
       reviewedDate: 'Reviewed Jun 2026',
       contextNote: 'Current approval behavior: Payroll Approvals',
+      href: '/product/payroll-approvals',
     },
     {
       type: 'GUIDE',
@@ -34,11 +37,12 @@ export default function FeaturedGuidesSection() {
       role: 'Finance / controller',
       reviewedDate: 'Reviewed Aug 2026',
       contextNote: 'Current reports/exports: Reporting / Product Documentation',
+      href: '/product/reporting',
     },
   ];
 
   return (
-    <section id='explore' className="w-full bg-white border-t border-[#E1E8F0] py-16 px-6 lg:px-12 font-sans text-[#0A2E4B]">
+    <section id='explore' className="scroll-mt-20 w-full bg-white border-t border-[#E1E8F0] py-16 px-6 lg:px-12 font-sans text-[#0A2E4B]">
       <div className="max-w-[1200px] mx-auto">
         {/* Section Header */}
         <div className="mb-10">
@@ -59,7 +63,7 @@ export default function FeaturedGuidesSection() {
           {guides.map((guide, idx) => (
             <article
               key={idx}
-              className="bg-white rounded-2xl p-5 border border-[#E1E8F0] shadow-sm flex flex-col justify-between hover:border-[#0A8FD0] transition-colors cursor-pointer group"
+              className="relative bg-white rounded-2xl p-5 border border-[#E1E8F0] shadow-sm flex flex-col justify-between hover:border-[#0A8FD0] transition-colors cursor-pointer group"
             >
               <div>
                 {/* Badges Bar */}
@@ -108,9 +112,13 @@ export default function FeaturedGuidesSection() {
                 </div>
 
                 {/* Action Link */}
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0A8FD0] group-hover:underline">
+                <Link
+                  href={guide.href}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0A8FD0] group-hover:underline after:absolute after:inset-0 after:rounded-2xl"
+                >
                   Read the guide →
-                </span>
+                  <span className="sr-only">: {guide.title}</span>
+                </Link>
               </div>
             </article>
           ))}

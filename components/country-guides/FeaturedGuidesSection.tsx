@@ -4,6 +4,7 @@ import Link from "next/link";
 import React from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { guideHref } from "./guide-links";
 
 interface FeaturedGuide {
   code: string;
@@ -201,10 +202,10 @@ export default function FeaturedGuidesSection() {
                 </div>
 
                 <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-                  <button className="text-[#07243B] hover:text-[#0A8FD0] transition-colors flex items-center gap-1.5">
+                  <Link href={guideHref(item.code)} className="text-[#07243B] hover:text-[#0A8FD0] transition-colors flex items-center gap-1.5">
                     <span>View payroll guide</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </Link>
                   <Link href="/global-payroll/jurisdiction-coverage" className="text-[#0A8FD0] hover:underline font-semibold text-[11px]">
                     Check coverage
                   </Link>

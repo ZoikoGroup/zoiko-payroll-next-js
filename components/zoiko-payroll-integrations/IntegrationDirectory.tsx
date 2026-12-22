@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
@@ -257,12 +258,11 @@ export default function IntegrationDirectory() {
                   </span>
                 </div>
 
-                <button
-                  type="button"
+                <Link href="/book-a-demo"
                   className="mt-auto inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#56BCE8] to-[#159BD7] px-6 pb-3 pt-4 font-['Inter'] text-sm font-bold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(10,46,75,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0px_6px_18px_rgba(10,46,75,0.16)] active:translate-y-0"
                 >
                   Book a demo
-                </button>
+                </Link>
               </div>
             </div>
           </div>

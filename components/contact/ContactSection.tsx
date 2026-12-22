@@ -1,30 +1,20 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
+import EmailForm from "../ui/EmailForm";
+
+/** Inbox for each route. There is no published support inbox, so Support goes to the general one. */
+const ROUTE_INBOX: Record<string, string> = {
+  Sales: "sales@zoikopayroll.com",
+  Support: "hello@zoikopayroll.com",
+  Privacy: "privacy@zoikopayroll.com",
+  Press: "press@zoikopayroll.com",
+  General: "hello@zoikopayroll.com",
+};
 
 export default function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "Jordan Reyes",
-    email: "jordan@company.com",
-    organization: "Company name",
-    route: "Sales",
-    message: "",
-  });
-
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log("Form submitted:", formData);
-  };
+  const [route, setRoute] = useState("Sales");
 
   return (
     <section className="relative w-full font-sans antialiased text-white overflow-hidden">
@@ -106,32 +96,36 @@ export default function ContactSection() {
                   </span>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <EmailForm
+                  to={ROUTE_INBOX[route]}
+                  subject={`${route} message`}
+                  className="space-y-4"
+                >
                   {/* Grid Row 1: Name & Business Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#0F172A]">
+                      <label htmlFor="contact-name" className="text-xs font-semibold text-[#0F172A]">
                         Name
                       </label>
                       <input
                         type="text"
+                        id="contact-name"
                         name="name"
-                        value={formData.name}
-                        onChange={handleChange}
+                        placeholder="Jordan Reyes"
                         className="w-full px-3.5 py-2.5 rounded-lg bg-[#F3F7FB] border border-gray-200 text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:border-[#0284C7] transition-colors"
                         required
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#0F172A]">
+                      <label htmlFor="contact-email" className="text-xs font-semibold text-[#0F172A]">
                         Business email
                       </label>
                       <input
                         type="email"
+                        id="contact-email"
                         name="email"
-                        value={formData.email}
-                        onChange={handleChange}
+                        placeholder="jordan@company.com"
                         className="w-full px-3.5 py-2.5 rounded-lg bg-[#F3F7FB] border border-gray-200 text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:border-[#0284C7] transition-colors"
                         required
                       />
@@ -141,26 +135,27 @@ export default function ContactSection() {
                   {/* Grid Row 2: Organization & Route */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#0F172A]">
+                      <label htmlFor="contact-organization" className="text-xs font-semibold text-[#0F172A]">
                         Organization
                       </label>
                       <input
                         type="text"
+                        id="contact-organization"
                         name="organization"
-                        value={formData.organization}
-                        onChange={handleChange}
+                        placeholder="Company name"
                         className="w-full px-3.5 py-2.5 rounded-lg bg-[#F3F7FB] border border-gray-200 text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:border-[#0284C7] transition-colors"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#0F172A]">
+                      <label htmlFor="contact-route" className="text-xs font-semibold text-[#0F172A]">
                         Route
                       </label>
                       <select
+                        id="contact-route"
                         name="route"
-                        value={formData.route}
-                        onChange={handleChange}
+                        value={route}
+                        onChange={(event) => setRoute(event.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-lg bg-[#F3F7FB] border border-gray-200 text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:border-[#0284C7] transition-colors"
                       >
                         <option value="Sales">Sales</option>
@@ -174,15 +169,15 @@ export default function ContactSection() {
 
                   {/* Message Field */}
                   <div className="space-y-1.5 p-5 rounded-[14px] bg-[#FFFFFF01] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]">
-                    <label className="text-xs font-semibold text-[#0F172A]">
+                    <label htmlFor="contact-message" className="text-xs font-semibold text-[#0F172A]">
                       Message
                     </label>
                     <textarea
+                      id="contact-message"
                       name="message"
+                      required
                       rows={2}
                       placeholder="Briefly, what do you need? No payroll or employee data."
-                      value={formData.message}
-                      onChange={handleChange}
                       className="w-full px-3.5 py-2.5 rounded-lg bg-[#F3F7FB] border border-gray-200 text-xs sm:text-sm text-[#0F172A] placeholder-[#757575] focus:outline-none focus:border-[#0284C7] transition-colors resize-none"
                     />
                   </div>
@@ -208,7 +203,7 @@ export default function ContactSection() {
                       Send message
                     </button>
                   </div>
-                </form>
+                </EmailForm>
               </div>
             </div>
           </div>

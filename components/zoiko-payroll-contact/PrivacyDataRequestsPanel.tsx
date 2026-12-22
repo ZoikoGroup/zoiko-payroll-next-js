@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import EmailForm from "../ui/EmailForm";
 
 export default function PrivacyDataRequestsPanel() {
   return (
@@ -45,7 +46,11 @@ export default function PrivacyDataRequestsPanel() {
             </h3>
           </div>
 
-          <form className="flex flex-col gap-4">
+          <EmailForm
+            to="privacy@zoikopayroll.com"
+            subject="Privacy request"
+            className="flex flex-col gap-4"
+          >
             {/* Request Type */}
             <div className="flex flex-col gap-1.5">
               <label
@@ -165,7 +170,7 @@ export default function PrivacyDataRequestsPanel() {
             >
               Submit privacy request
             </button>
-          </form>
+          </EmailForm>
         </div>
       </div>
     </section>

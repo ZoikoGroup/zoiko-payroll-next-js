@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
+  id?: string;
   className?: string;
   /** stagger delay in ms, useful for grids/lists */
   delay?: number;
@@ -13,7 +14,7 @@ type RevealProps = {
  * Scroll-triggered reveal: content animates bottom -> up the first time it
  * enters the viewport. Not a full-page loader, applied per section/card.
  */
-export default function Reveal({ children, className = "", delay = 0 }: RevealProps) {
+export default function Reveal({ children, id, className = "", delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -40,6 +41,7 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
   return (
     <div
       ref={ref}
+      id={id}
       style={{ transitionDelay: visible ? `${delay}ms` : "0ms" }}
       className={`reveal ${visible ? "reveal-visible" : ""} ${className}`}
     >

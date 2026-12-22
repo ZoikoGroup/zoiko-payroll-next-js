@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Reveal from "../ui/Reveal";
 import Eyebrow from "./Eyebrow";
 
@@ -54,12 +53,12 @@ export default function CutoverSection() {
               ))}
               <div>
                 <p className="text-xs leading-4 text-white/50">Evidence</p>
-                <Link
+                <a
                   href="#validation"
                   className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-sm leading-5 text-blue-300 transition-colors duration-200 hover:text-white"
                 >
                   Parallel-run sign-off <span aria-hidden="true">→</span>
-                </Link>
+                </a>
               </div>
             </div>
           </div>

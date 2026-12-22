@@ -90,37 +90,16 @@ export default function DeductionsHero() {
             }`}
           >
             {/* SEE THE WORKFLOW */}
-            <Link
+            <a
               href="#workflow"
-              className="
-                inline-flex
-                h-12
-                items-center
-                justify-center
-                rounded-lg
-                bg-gradient-to-r
-                from-[#3FB97A]
-                to-[#1687C9]
-                px-6
-                font-['Inter']
-                text-sm
-                font-bold
-                leading-6
-                text-white
-                shadow-[0px_1px_2px_0px_rgba(10,46,75,0.06)]
-                transition-all
-                duration-300
-                hover:-translate-y-1
-                hover:shadow-[0px_8px_20px_0px_rgba(10,46,75,0.18)]
-                active:translate-y-0
-              "
+              className="inline-flex h-12 items-center justify-center rounded-lg bg-gradient-to-r from-[#3FB97A] to-[#1687C9] px-6 font-['Inter'] text-sm font-bold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(10,46,75,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0px_8px_20px_0px_rgba(10,46,75,0.18)] active:translate-y-0"
             >
               See the workflow
-            </Link>
+            </a>
 
             {/* BOOK A DEMO */}
             <Link
-              href="/contact"
+              href="/book-a-demo"
               className="
                 inline-flex
                 h-12

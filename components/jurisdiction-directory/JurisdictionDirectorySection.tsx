@@ -14,6 +14,7 @@ interface Jurisdiction {
   name: string;
   type: string;
   subLink?: string;
+  subLinkHref?: string;
   deliveryModels: string[];
   capabilities: Capability[];
   hasGuide?: boolean;
@@ -27,6 +28,7 @@ const jurisdictionsData: Jurisdiction[] = [
     name: "United States",
     type: "Country · Americas",
     subLink: "50 states apply · View sub-jurisdictions →",
+    subLinkHref: "#sub-jurisdictions-us",
     deliveryModels: ["Zoiko Payroll", "Partner-supported (filing)"],
     capabilities: [
       { label: "Payroll processing", status: "available" },
@@ -108,6 +110,7 @@ const jurisdictionsData: Jurisdiction[] = [
     name: "India",
     type: "Country · Asia-Pacific",
     subLink: "State professional tax applies · View sub-jurisdictions →",
+    subLinkHref: "#sub-jurisdictions-in",
     deliveryModels: ["Zoiko Payroll", "Partner-supported (filing)"],
     capabilities: [
       { label: "Payroll processing", status: "available" },
@@ -238,9 +241,9 @@ export default function JurisdictionDirectorySection() {
                         {item.type}
                       </p>
 
-                      {item.subLink && (
+                      {item.subLink && item.subLinkHref && (
                         <a
-                          href="#"
+                          href={item.subLinkHref}
                           className="inline-block text-xs font-semibold text-[#0A8FD0] hover:underline pt-0.5"
                         >
                           {item.subLink}

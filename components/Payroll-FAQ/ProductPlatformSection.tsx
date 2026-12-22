@@ -13,7 +13,7 @@ interface ProductFAQItem {
   linkHref?: string;
 }
 
-const productFaqData: ProductFAQItem[] = [
+export const productFaqData: ProductFAQItem[] = [
   {
     id: 1,
     question: "What does Zoiko Payroll do day-to-day?",

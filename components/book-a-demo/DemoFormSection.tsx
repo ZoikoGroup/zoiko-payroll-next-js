@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import EmailForm from "../ui/EmailForm";
 import { Eyebrow } from "./Primitives";
 
 const reasons = [
@@ -116,12 +117,7 @@ export default function DemoFormSection() {
               we&apos;ll route you to the right specialist.
             </p>
 
-            {/*
-              Static form: the markup, labels and native validation are real,
-              but nothing is submitted. Add an `action` (or a client-side
-              handler) here when a demo-request endpoint exists.
-            */}
-            <form className="pt-5">
+            <EmailForm to="sales@zoikopayroll.com" subject="Demo request" className="pt-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="flex flex-col gap-2">
                   <label htmlFor="first-name" className={labelClass}>
@@ -262,10 +258,8 @@ export default function DemoFormSection() {
                 </label>
               </div>
 
-              {/* type="button" while static, so clicking cannot navigate or
-                  reload the page. Switch to type="submit" once wired. */}
               <button
-                type="button"
+                type="submit"
                 className="w-full cursor-pointer rounded-[999px] bg-sky-700 px-6 py-4 text-base font-bold text-white shadow-[0px_4px_24px_0px_rgba(22,104,168,0.28)] transition-colors hover:bg-sky-800"
               >
                 Book a Demo
@@ -282,7 +276,7 @@ export default function DemoFormSection() {
                 </Link>
                 .
               </p>
-            </form>
+            </EmailForm>
           </div>
         </div>
       </div>

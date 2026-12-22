@@ -244,8 +244,8 @@ export default function JurisdictionComparisonSection() {
           </div>
 
           {/* Right Visual Stack Card */}
-          <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="w-full max-w-md bg-white rounded-xl p-5 space-y-3 text-[#07243B] shadow-md">
+          <div className="lg:col-span-6 flex flex-col items-center lg:items-end gap-4">
+            <div id="sub-jurisdictions-us" className="w-full max-w-md scroll-mt-32 bg-white rounded-xl p-5 space-y-3 text-[#07243B] shadow-md target:ring-4 target:ring-[#00A3E0]">
               {/* Country Box */}
               <div className="bg-[#EDF4F9] rounded-lg p-3 text-xs sm:text-sm font-bold flex items-center gap-2 border border-slate-200/50">
                 <span>🇺🇸</span>
@@ -275,6 +275,31 @@ export default function JurisdictionComparisonSection() {
                 <span className="bg-slate-50 border border-slate-200 text-slate-500 text-[11px] font-semibold px-2.5 py-1 rounded-md">
                   +47 more
                 </span>
+              </div>
+            </div>
+
+            <div id="sub-jurisdictions-in" className="w-full max-w-md scroll-mt-32 bg-white rounded-xl p-5 space-y-3 text-[#07243B] shadow-md target:ring-4 target:ring-[#00A3E0]">
+              {/* Country Box */}
+              <div className="bg-[#EDF4F9] rounded-lg p-3 text-xs sm:text-sm font-bold flex items-center gap-2 border border-slate-200/50">
+                <span>🇮🇳</span>
+                <span>India — Country</span>
+              </div>
+
+              {/* State Box */}
+              <div className="bg-white rounded-lg p-3 text-xs sm:text-sm font-bold border border-slate-200">
+                Maharashtra — State professional tax applies
+              </div>
+
+              {/* Sub-pills */}
+              <div className="flex flex-wrap gap-2 pt-1">
+                {["Karnataka", "Tamil Nadu", "West Bengal"].map((state) => (
+                  <span
+                    key={state}
+                    className="bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md"
+                  >
+                    {state}
+                  </span>
+                ))}
               </div>
             </div>
           </div>

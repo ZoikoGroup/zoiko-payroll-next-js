@@ -5,6 +5,7 @@ import Eyebrow from "../home/Eyebrow";
 const guides = [
   {
     flag: "/images/global-payroll-jurisdiction-guides/flag-germany.png",
+    id: "guide-de",
     name: "Germany",
     scope: "Country · Europe",
     description:
@@ -14,6 +15,7 @@ const guides = [
   },
   {
     flag: "/images/global-payroll-jurisdiction-guides/flag-brazil.png",
+    id: "guide-br",
     name: "Brazil",
     scope: "Country · Latin America",
     description:
@@ -23,6 +25,7 @@ const guides = [
   },
   {
     flag: "/images/global-payroll-jurisdiction-guides/flag-singapore.png",
+    id: "guide-sg",
     name: "Singapore",
     scope: "Country · Asia Pacific",
     description:
@@ -32,6 +35,7 @@ const guides = [
   },
   {
     flag: "/images/global-payroll-jurisdiction-guides/flag-united-states.png",
+    id: "guide-us",
     name: "United States",
     scope: "Country · North America",
     description: "Federal and state-level payroll context, terminology and operating questions.",
@@ -40,6 +44,7 @@ const guides = [
   },
   {
     flag: "/images/global-payroll-jurisdiction-guides/flag-france.png",
+    id: "guide-fr",
     name: "France",
     scope: "Country · Europe",
     description: "Payroll operating context, documentation and reporting considerations for France.",
@@ -48,6 +53,7 @@ const guides = [
   },
   {
     flag: "/images/global-payroll-jurisdiction-guides/flag-uae.png",
+    id: "guide-ae",
     name: "United Arab Emirates",
     scope: "Country · Middle East",
     description: "Market overview and operating environment for payroll in the UAE.",
@@ -74,8 +80,9 @@ export default function GuideDirectorySection() {
           {guides.map((guide, index) => (
             <Reveal
               key={guide.name}
+              id={guide.id}
               delay={index * 60}
-              className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5"
+              className="flex h-full scroll-mt-28 flex-col rounded-2xl border border-slate-200 bg-white p-5"
             >
               <div className="flex items-start gap-3">
                 <img

@@ -21,7 +21,7 @@ const pathwaysData: PathwayCard[] = [
     id: 2,
     title: "Trust and Security",
     imageSrc: "/images/about-zoiko/2.png",
-    href: "/trust-security",
+    href: "/product/security",
   },
   {
     id: 3,

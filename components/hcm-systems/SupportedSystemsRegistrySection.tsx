@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { AlertTriangle, ArrowRight } from "lucide-react";
+import EmailForm from "@/components/ui/EmailForm";
 
 interface RegistrySystem {
   name: string;
@@ -62,26 +63,6 @@ const systemsData: RegistrySystem[] = [
 ];
 
 export default function SupportedSystemsRegistrySection() {
-  const [formData, setFormData] = useState({
-    systemVendor: "",
-    editionVersion: "",
-    desiredDomains: "",
-    workEmail: "",
-    company: "",
-    isCustomer: "",
-  });
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Action handler
-  };
-
   return (
     <section className="w-full bg-white py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-10">
@@ -172,71 +153,105 @@ export default function SupportedSystemsRegistrySection() {
           </div>
 
           {/* Form Grid */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <EmailForm
+            to="sales@zoikopayroll.com"
+            subject="HCM custom fit check request"
+            className="space-y-4"
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* System / vendor name */}
-              <input
-                type="text"
-                name="systemVendor"
-                placeholder="System / vendor name"
-                value={formData.systemVendor}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all"
-              />
+              <div>
+                <label htmlFor="systemVendor" className="sr-only">
+                  System / vendor name
+                </label>
+                <input
+                  type="text"
+                  id="systemVendor"
+                  name="systemVendor"
+                  placeholder="System / vendor name"
+                  required
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all"
+                />
+              </div>
 
               {/* Edition / version (optional) */}
-              <input
-                type="text"
-                name="editionVersion"
-                placeholder="Edition / version (optional)"
-                value={formData.editionVersion}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all"
-              />
+              <div>
+                <label htmlFor="editionVersion" className="sr-only">
+                  Edition / version (optional)
+                </label>
+                <input
+                  type="text"
+                  id="editionVersion"
+                  name="editionVersion"
+                  placeholder="Edition / version (optional)"
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all"
+                />
+              </div>
 
               {/* Desired data domains */}
-              <input
-                type="text"
-                name="desiredDomains"
-                placeholder="Desired data domains"
-                value={formData.desiredDomains}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all"
-              />
+              <div>
+                <label htmlFor="desiredDomains" className="sr-only">
+                  Desired data domains
+                </label>
+                <input
+                  type="text"
+                  id="desiredDomains"
+                  name="desiredDomains"
+                  placeholder="Desired data domains"
+                  required
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all"
+                />
+              </div>
 
               {/* Work email */}
-              <input
-                type="email"
-                name="workEmail"
-                placeholder="Work email"
-                value={formData.workEmail}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all"
-              />
+              <div>
+                <label htmlFor="workEmail" className="sr-only">
+                  Work email
+                </label>
+                <input
+                  type="email"
+                  id="workEmail"
+                  name="workEmail"
+                  placeholder="Work email"
+                  required
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all"
+                />
+              </div>
 
               {/* Company */}
-              <input
-                type="text"
-                name="company"
-                placeholder="Company"
-                value={formData.company}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all"
-              />
+              <div>
+                <label htmlFor="company" className="sr-only">
+                  Company
+                </label>
+                <input
+                  type="text"
+                  id="company"
+                  name="company"
+                  placeholder="Company"
+                  required
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all"
+                />
+              </div>
 
               {/* Existing Zoiko Payroll customer? */}
-              <select
-                name="isCustomer"
-                value={formData.isCustomer}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl bg-[#F1F5F9]/70 border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all appearance-none cursor-pointer"
-              >
-                <option value="" disabled hidden>
+              <div>
+                <label htmlFor="isCustomer" className="sr-only">
                   Existing Zoiko Payroll customer?
-                </option>
-                <option value="yes">Yes</option>
-                <option value="no">No</option>
-              </select>
+                </label>
+                <select
+                  id="isCustomer"
+                  name="isCustomer"
+                  defaultValue=""
+                  required
+                  className="w-full px-4 py-3 rounded-xl bg-[#F1F5F9]/70 border border-slate-200/80 text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2F6FED]/20 focus:border-[#2F6FED] transition-all appearance-none cursor-pointer"
+                >
+                  <option value="" disabled hidden>
+                    Existing Zoiko Payroll customer?
+                  </option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
             </div>
 
             {/* Submit Button */}
@@ -248,7 +263,7 @@ export default function SupportedSystemsRegistrySection() {
                 Submit request
               </button>
             </div>
-          </form>
+          </EmailForm>
         </div>
       </div>
     </section>

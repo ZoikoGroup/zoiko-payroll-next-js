@@ -1,5 +1,6 @@
 import Reveal from "../ui/Reveal";
 import Eyebrow from "./Eyebrow";
+import DirectorySearch from "./DirectorySearch";
 import StatusPill, { type AvailabilityState } from "./StatusPill";
 
 const samples: { market: string; meta: string; state: AvailabilityState; label: string }[] = [
@@ -50,27 +51,7 @@ export default function HeroSection() {
               coverage record before making a payroll or implementation decision.
             </p>
 
-            <form
-              className="mt-6 flex flex-col gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-[0px_8px_24px_-12px_rgba(8,19,43,0.15)] sm:flex-row"
-              action="/global-payroll/country-territory-directory"
-            >
-              <label htmlFor="market-search" className="sr-only">
-                Search country, territory, ISO code or alias
-              </label>
-              <input
-                id="market-search"
-                name="q"
-                type="search"
-                placeholder="Search country, territory, ISO code or alias…"
-                className="min-w-0 flex-1 rounded-lg px-3.5 py-4 text-sm text-slate-900 placeholder:text-neutral-500 focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="shrink-0 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold leading-6 text-white transition-all duration-200 hover:-translate-y-0.5"
-              >
-                Search directory
-              </button>
-            </form>
+            <DirectorySearch />
 
             <p className="mt-3 flex items-center gap-1.5 text-xs leading-5 text-slate-500">
               <span className="size-[5px] shrink-0 rounded-sm bg-green-600" aria-hidden="true" />

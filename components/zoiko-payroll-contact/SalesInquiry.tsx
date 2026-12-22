@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import EmailForm from "../ui/EmailForm";
 
 const topics = [
   { label: "Pricing", href: "/pricing" },
@@ -93,7 +94,11 @@ export default function SalesInquiry() {
           </div>
 
           {/* Form */}
-          <form className="w-full pt-4">
+          <EmailForm
+            to="sales@zoikopayroll.com"
+            subject="Sales inquiry"
+            className="w-full pt-4"
+          >
             {/* First Name + Last Name */}
             <div className="grid w-full grid-cols-1 gap-3.5 sm:grid-cols-2">
               {/* First Name */}
@@ -108,6 +113,7 @@ export default function SalesInquiry() {
                 <input
                   id="firstName"
                   name="firstName"
+                  required
                   type="text"
                   className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#103653] outline-none focus:border-[#0099e5]"
                 />
@@ -125,6 +131,7 @@ export default function SalesInquiry() {
                 <input
                   id="lastName"
                   name="lastName"
+                  required
                   type="text"
                   className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#103653] outline-none focus:border-[#0099e5]"
                 />
@@ -143,6 +150,7 @@ export default function SalesInquiry() {
               <input
                 id="workEmail"
                 name="workEmail"
+                  required
                 type="email"
                 placeholder="you@company.com"
                 className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#103653] outline-none placeholder:text-[#636f78] focus:border-[#0099e5]"
@@ -161,6 +169,7 @@ export default function SalesInquiry() {
               <input
                 id="company"
                 name="company"
+                  required
                 type="text"
                 className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#103653] outline-none focus:border-[#0099e5]"
               />
@@ -208,6 +217,7 @@ export default function SalesInquiry() {
                 <input
                   id="country"
                   name="country"
+                  required
                   type="text"
                   placeholder="Start typing a country"
                   className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-3.5 font-['Inter'] text-sm text-[#103653] outline-none placeholder:text-[#636f78] focus:border-[#0099e5]"
@@ -228,6 +238,7 @@ export default function SalesInquiry() {
               <select
                 id="discussion"
                 name="discussion"
+                  required
                 defaultValue=""
                 className="h-10 w-full rounded-lg border border-[#d9e1e7] bg-white px-4 font-['Inter'] text-sm text-[#103653] outline-none focus:border-[#0099e5]"
               >
@@ -298,7 +309,7 @@ export default function SalesInquiry() {
             >
               Send sales inquiry
             </button>
-          </form>
+          </EmailForm>
         </div>
       </div>
     </section>

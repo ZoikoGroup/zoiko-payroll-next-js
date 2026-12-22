@@ -17,7 +17,7 @@ const caseStatusFields = [
 
 export default function VerifiedAccessSection() {
   return (
-    <section className="border-b border-[#DCE6EC] bg-[#EAF1F6] py-20 sm:py-24">
+    <section id="verified-support" className="scroll-mt-20 border-b border-[#DCE6EC] bg-[#EAF1F6] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
           <Eyebrow>Verified support access + case status</Eyebrow>

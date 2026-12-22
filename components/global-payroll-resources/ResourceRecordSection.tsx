@@ -17,7 +17,10 @@ const meta = [
 
 export default function ResourceRecordSection() {
   return (
-    <section className="bg-white py-20">
+    <section
+      id="resource-record"
+      className="scroll-mt-24 bg-white py-20"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <Eyebrow>Resource record + applicability labels</Eyebrow>

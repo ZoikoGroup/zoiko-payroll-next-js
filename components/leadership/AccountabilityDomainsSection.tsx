@@ -4,6 +4,8 @@ import React from "react";
 import Link from "next/link";
 
 interface AccountabilityDomain {
+  /** Link target for the matching leadership card. */
+  id?: string;
   domain: string;
   role: string;
   scope: string;
@@ -15,6 +17,7 @@ interface AccountabilityDomain {
 
 const domainsData: AccountabilityDomain[] = [
   {
+    id: "product-direction",
     domain: "Product direction",
     role: "Chief Product Officer",
     scope: "Global Payroll Product",
@@ -24,15 +27,17 @@ const domainsData: AccountabilityDomain[] = [
     nextQuestionHref: "/product-module",
   },
   {
+    id: "technology",
     domain: "Technology",
     role: "Chief Technology Officer",
     scope: "Platform & Infrastructure",
     scopeBadge: "All products",
     status: "Active",
     nextQuestionLabel: "Security and Trust →",
-    nextQuestionHref: "/trust-security",
+    nextQuestionHref: "/product/security",
   },
   {
+    id: "payroll-operations",
     domain: "Payroll operations",
     role: "VP, Payroll Operations",
     scope: "Global Payroll Delivery",
@@ -48,7 +53,7 @@ const domainsData: AccountabilityDomain[] = [
     scopeBadge: "Company-wide",
     status: "Active",
     nextQuestionLabel: "Trust and Security →",
-    nextQuestionHref: "/trust-security",
+    nextQuestionHref: "/product/security",
   },
   {
     domain: "Customer & commercial",
@@ -116,7 +121,8 @@ export default function AccountabilityDomainsSection() {
                 {domainsData.map((row, idx) => (
                   <tr
                     key={idx}
-                    className="hover:bg-slate-50/60 transition-colors"
+                    id={row.id}
+                    className="scroll-mt-48 hover:bg-slate-50/60 target:bg-[#E1EEF9] transition-colors"
                   >
                     {/* Domain */}
                     <td className="py-4 px-6 font-bold text-[#0F172A] whitespace-nowrap">

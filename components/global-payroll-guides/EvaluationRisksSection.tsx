@@ -164,12 +164,12 @@ export default function EvaluationRisksSection() {
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
             <Link href="/implementation/readiness-assessment"
-              className="bg-gradient-to-r from-[#3EA3E0] to-[#0B4573] hover:bg-[#07243B] text-white text-xs font-bold px-6 py-3 rounded-2xl shadow-xs transition-colors"
+              className="inline-flex min-h-11 items-center justify-center px-6 py-3 text-sm bg-gradient-to-r from-[#3EA3E0] to-[#0B4573] hover:bg-[#07243B] text-white font-bold rounded-2xl shadow-xs transition-colors"
             >
               Explore implementation readiness
             </Link>
             <Link href="/contact"
-              className="bg-white border border-slate-200/80 text-[#07243B] hover:bg-slate-50 text-xs font-bold px-6 py-3 rounded-2xl shadow-2xs transition-colors"
+              className="inline-flex min-h-11 items-center justify-center px-6 py-3 text-sm bg-white border border-slate-200/80 text-[#07243B] hover:bg-slate-50 font-bold rounded-2xl shadow-2xs transition-colors"
             >
               Get support
             </Link>

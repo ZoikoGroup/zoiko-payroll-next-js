@@ -20,15 +20,15 @@ export const metadata: Metadata = {
 export default function GrowingBusinessesPage() {
   return (
     <>
-      {/* 1 */} <HeroSection />
-      {/* 2 */} <GrowthSignalsSection />
-      {/* 3 */} <ControlCenterSection />
-      {/* 4 */} <ProgressionSection />
-      {/* 5 */} <RolesSection />
-      {/* 6 */} <IntegrationsSection />
-      {/* 7 */} <BoundariesSection />
-      {/* 8 */} <FaqSection />
-      {/* 9 */} <CtaSection />
+      <HeroSection />
+      <GrowthSignalsSection />
+      <ControlCenterSection />
+      <ProgressionSection />
+      <RolesSection />
+      <IntegrationsSection />
+      <BoundariesSection />
+      <FaqSection />
+      <CtaSection />
     </>
   );
 }

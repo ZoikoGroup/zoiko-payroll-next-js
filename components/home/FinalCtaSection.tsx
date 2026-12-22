@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EmailForm from "../ui/EmailForm";
 import Reveal from "../ui/Reveal";
 import Eyebrow from "./Eyebrow";
 import { ArrowRightIcon } from "../ui/icons";
@@ -30,34 +31,38 @@ export default function FinalCtaSection() {
           </Reveal>
 
           <Reveal delay={100} className="rounded-2xl bg-[#F5F8FA] p-6 text-slate-900 sm:p-8">
-            <form className="space-y-4">
+            <EmailForm
+              to="sales@zoikopayroll.com"
+              subject="Demonstration request"
+              className="space-y-4"
+            >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-500">First name</label>
-                  <input type="text" name="firstName" className={inputClass} />
+                  <label htmlFor="demo-firstName" className="mb-1.5 block text-xs font-medium text-slate-500">First name</label>
+                  <input type="text" id="demo-firstName" name="firstName" required className={inputClass} />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-500">Last name</label>
-                  <input type="text" name="lastName" className={inputClass} />
+                  <label htmlFor="demo-lastName" className="mb-1.5 block text-xs font-medium text-slate-500">Last name</label>
+                  <input type="text" id="demo-lastName" name="lastName" required className={inputClass} />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-500">Business email</label>
-                <input type="email" name="email" className={inputClass} />
+                <label htmlFor="demo-email" className="mb-1.5 block text-xs font-medium text-slate-500">Business email</label>
+                <input type="email" id="demo-email" name="email" required className={inputClass} />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-500">Organization</label>
-                <input type="text" name="organization" className={inputClass} />
+                <label htmlFor="demo-organization" className="mb-1.5 block text-xs font-medium text-slate-500">Organization</label>
+                <input type="text" id="demo-organization" name="organization" required className={inputClass} />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-500">
+                  <label htmlFor="demo-jurisdiction" className="mb-1.5 block text-xs font-medium text-slate-500">
                     Primary operating jurisdiction
                   </label>
-                  <select name="jurisdiction" defaultValue="United States" className={inputClass}>
+                  <select id="demo-jurisdiction" name="jurisdiction" defaultValue="United States" className={inputClass}>
                     <option>United States</option>
                     <option>United Kingdom</option>
                     <option>Germany</option>
@@ -67,8 +72,8 @@ export default function FinalCtaSection() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-500">Workforce range</label>
-                  <select name="workforceRange" defaultValue="1–200" className={inputClass}>
+                  <label htmlFor="demo-workforceRange" className="mb-1.5 block text-xs font-medium text-slate-500">Workforce range</label>
+                  <select id="demo-workforceRange" name="workforceRange" defaultValue="1–200" className={inputClass}>
                     <option>1–200</option>
                     <option>201–1,000</option>
                     <option>1,001–5,000</option>
@@ -78,8 +83,8 @@ export default function FinalCtaSection() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-500">Primary payroll objective</label>
-                <select name="objective" defaultValue="Consolidate multi-jurisdiction payroll" className={inputClass}>
+                <label htmlFor="demo-objective" className="mb-1.5 block text-xs font-medium text-slate-500">Primary payroll objective</label>
+                <select id="demo-objective" name="objective" defaultValue="Consolidate multi-jurisdiction payroll" className={inputClass}>
                   <option>Consolidate multi-jurisdiction payroll</option>
                   <option>Replace an existing payroll provider</option>
                   <option>Add structured approvals and controls</option>
@@ -102,7 +107,7 @@ export default function FinalCtaSection() {
               >
                 Book a tailored demonstration
               </button>
-            </form>
+            </EmailForm>
           </Reveal>
         </div>
       </div>

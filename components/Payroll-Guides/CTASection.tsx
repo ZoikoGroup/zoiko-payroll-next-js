@@ -47,7 +47,7 @@ export default function CTASection() {
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 w-full sm:w-auto">
           <a
-            href="/resources/payroll-guides"
+            href="#explore"
             className="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-sky-400 to-sky-900 rounded-lg shadow-sm text-center text-white text-sm font-bold transition-opacity hover:opacity-90"
           >
             Explore payroll guides

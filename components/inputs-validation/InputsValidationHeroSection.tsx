@@ -78,14 +78,14 @@ export default function InputsValidationHeroSection() {
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
-              href="#demo"
+              href="/book-a-demo"
               className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#2C8FD1] to-[#0B4C78] hover:bg-[#087BB5] text-white text-xs sm:text-sm font-semibold transition-all shadow-md hover:shadow-lg cursor-pointer"
             >
               Book a demo
             </a>
 
             <a
-              href="#trial"
+              href="https://app.zoikopayroll.com/login"
               className="px-6 py-3 rounded-xl bg-transparent border border-white/40 hover:border-white/80 hover:bg-white/10 text-white text-xs sm:text-sm font-semibold transition-all backdrop-blur-xs cursor-pointer"
             >
               Start free trial

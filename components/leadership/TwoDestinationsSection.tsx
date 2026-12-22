@@ -16,7 +16,7 @@ const destinationsData: DestinationCard[] = [
     description:
       "Leadership profiles never carry certification or procurement claims. Trust and Security is the sole authority for controls, certification and procurement evidence. Board, committee or governance structures are shown only when Corporate/Legal verifies them.",
     buttonText: "Explore Trust and Security",
-    buttonHref: "/trust-security",
+    buttonHref: "/product/security",
   },
   {
     title: "Customer accountability",

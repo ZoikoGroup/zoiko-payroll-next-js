@@ -36,7 +36,7 @@ export default function ReadyToGoFurtherCTA() {
 
           {/* Secondary Outline Button */}
           <Link
-            href="/trust-security"
+            href="/product/security"
             className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-white/20 text-white text-xs sm:text-sm font-semibold hover:bg-white/10 hover:border-white/30 transition-all text-center"
           >
             Explore Trust and Security

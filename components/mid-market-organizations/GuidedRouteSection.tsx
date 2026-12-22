@@ -157,7 +157,7 @@ export default function GuidedRouteSection() {
               </p>
             </div>
             <Link
-              href={route.href}
+              href={route.href === "/solutions/mid-market-organizations" ? "/solutions" : route.href}
               className="flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-sky-950 transition-all duration-200 hover:-translate-y-0.5"
             >
               Compare another route

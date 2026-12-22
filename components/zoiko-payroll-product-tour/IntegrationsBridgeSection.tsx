@@ -45,7 +45,7 @@ export default function IntegrationsBridgeSection() {
               </p>
               <div className="mt-7">
                 <Link
-                  href="/integrations"
+                  href="/product/integrations"
                   className="inline-flex items-center justify-center rounded-xl border border-slate-200/90 bg-white px-5 py-2.5 text-sm font-semibold text-[#082F49] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0A78C2] hover:text-[#0A78C2] active:translate-y-0"
                 >
                   Explore Integrations

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState } from "react";
 import { Plus, Minus, ArrowRight } from "lucide-react";
 
@@ -117,13 +118,13 @@ export default function FaqAndCtaSection() {
             </h2>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-              <button className="px-6 py-3 rounded-xl bg-[#0A78C3] hover:bg-[#0863A1] text-white text-xs sm:text-sm font-semibold transition-colors shadow-md">
+              <Link href="/book-a-demo" className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#0A78C3] hover:bg-[#0863A1] text-white text-xs sm:text-sm font-semibold transition-colors shadow-md">
                 Book a demo
-              </button>
-              <button className="px-6 py-3 rounded-xl border border-slate-500/60 hover:border-slate-300 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 backdrop-blur-xs">
+              </Link>
+              <Link href="/contact" className="px-6 py-3 rounded-xl border border-slate-500/60 hover:border-slate-300 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 backdrop-blur-xs">
                 <span>Talk to sales</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>

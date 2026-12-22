@@ -11,7 +11,7 @@ const steps = [
 
 export default function CurrentAnswerSection() {
   return (
-    <section className="border-b border-[#DCE6EC] bg-[#EAF1F6] py-16 sm:py-20">
+    <section id="current-answer" className="scroll-mt-20 border-b border-[#DCE6EC] bg-[#EAF1F6] py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <Eyebrow>Current help answer</Eyebrow>
@@ -68,7 +68,7 @@ export default function CurrentAnswerSection() {
               <span className="font-semibold text-slate-700">Escalate if:</span> a blocker has no clear
               owner after 24 hours.
             </p>
-            <ArrowLink href="/resources/help-center" className="shrink-0">
+            <ArrowLink href="#verified-support" className="shrink-0">
               Open verified support
             </ArrowLink>
           </div>
