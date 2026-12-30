@@ -5,6 +5,7 @@ export type NavLink = {
 
 export type NavItem = {
   label: string;
+  /** With columns set too: the desktop label links here and the menu opens on hover. */
   href?: string;
   columns?: NavLink[];
 };
@@ -67,6 +68,7 @@ export const navItems: NavItem[] = [
   },
   {
     label: "Pricing",
+    href: "/pricing",
     columns: [
       { label: "Overview", href: "/pricing" },
       { label: "Plans & Included Features", href: "/pricing/plans" },
