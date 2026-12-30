@@ -1,9 +1,26 @@
+import {
+  BookOpen,
+  Building2,
+  Globe,
+  Headset,
+  Laptop,
+  Layers,
+  Puzzle,
+  Scale,
+  ShieldCheck,
+  Tag,
+  Users,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
+
 export type FooterLink = { label: string; href: string };
-export type FooterColumn = { title: string; links: FooterLink[] };
+export type FooterColumn = { title: string; Icon: LucideIcon; links: FooterLink[] };
 
 export const footerLinkColumns: FooterColumn[] = [
   {
     title: "Product",
+    Icon: Layers,
     links: [
       { label: "Product overview", href: "/product-module" },
       { label: "How Zoiko Payroll works", href: "/product/how-it-works" },
@@ -15,19 +32,21 @@ export const footerLinkColumns: FooterColumn[] = [
   },
   {
     title: "Payroll operations",
+    Icon: Users,
     links: [
       { label: "Payroll processing", href: "/product/payroll-processing" },
       { label: "Inputs and validation", href: "/payroll-operations/inputs-validation" },
       { label: "Calculations", href: "/payroll-operations/calculations" },
       { label: "Approvals", href: "/product/payroll-approvals" },
       { label: "Deductions and adjustments", href: "/deductions-and-adjustments" },
-      { label: "Payments orchestration", href: "/payroll-operations/payments-orchestration" },
+      { label: "Payroll orchestration", href: "/payroll-operations/payments-orchestration" },
       { label: "Payroll close and audit", href: "/payroll-operations/close-and-audit" },
       { label: "Records and reports", href: "/payroll-operations/records-and-reports" },
     ],
   },
   {
     title: "Solutions",
+    Icon: Building2,
     links: [
       { label: "Solutions overview", href: "/solutions" },
       { label: "Single-jurisdiction payroll", href: "/solutions/single-jurisdiction" },
@@ -36,7 +55,7 @@ export const footerLinkColumns: FooterColumn[] = [
       { label: "Mid-market organizations", href: "/solutions/mid-market-organizations" },
       { label: "International groups", href: "/solutions/international-groups" },
       { label: "Enterprise organizations", href: "/solutions/enterprise-organizations" },
-      { label: "Payroll teams", href: "/solutions/payroll-teams" },
+      { label: "Payroll bureaus", href: "/solutions/payroll-teams" },
       { label: "Finance teams", href: "/solutions/finance-teams" },
       { label: "HR and people teams", href: "/solutions/hr-teams" },
       { label: "Multi-entity organizations", href: "/solutions/multi-entity" },
@@ -44,6 +63,7 @@ export const footerLinkColumns: FooterColumn[] = [
   },
   {
     title: "Global payroll",
+    Icon: Globe,
     links: [
       { label: "Global payroll overview", href: "/global-payroll" },
       { label: "Jurisdiction directory", href: "/global-payroll/jurisdiction-directory" },
@@ -57,6 +77,7 @@ export const footerLinkColumns: FooterColumn[] = [
   },
   {
     title: "Pricing & procurement",
+    Icon: Tag,
     links: [
       { label: "Pricing", href: "/pricing" },
       { label: "Plans and service models", href: "/pricing/plans" },
@@ -70,6 +91,7 @@ export const footerLinkColumns: FooterColumn[] = [
   },
   {
     title: "Integrations & APIs",
+    Icon: Puzzle,
     links: [
       { label: "Integrations overview", href: "/product/integrations" },
       { label: "HRIS and HCM systems", href: "/integrations/hcm-systems" },
@@ -84,9 +106,10 @@ export const footerLinkColumns: FooterColumn[] = [
   },
   {
     title: "Implementation & services",
+    Icon: Laptop,
     links: [
       { label: "Implementation overview", href: "/product/implementation" },
-      { label: "Readiness assessment", href: "/implementation/readiness-assessment" },
+      { label: "Business assessment", href: "/implementation/readiness-assessment" },
       { label: "Data migration", href: "/implementation/data-migration" },
       { label: "Configuration", href: "/implementation/configuration" },
       { label: "Parallel runs and validation", href: "/implementation/parallel-runs" },
@@ -98,10 +121,11 @@ export const footerLinkColumns: FooterColumn[] = [
   },
   {
     title: "Resources",
+    Icon: BookOpen,
     links: [
       { label: "Resource Center", href: "/resources" },
       { label: "Payroll guides", href: "/resources/payroll-guides" },
-      { label: "Global payroll guide", href: "/resources/global-payroll-guide" },
+      { label: "Global payroll guides", href: "/resources/global-payroll-guide" },
       { label: "Jurisdiction guides", href: "/resources/jurisdiction-guides" },
       { label: "Payroll glossary", href: "/resources/payroll-glossary" },
       { label: "Customer stories", href: "/resources/customer-stories" },
@@ -112,6 +136,7 @@ export const footerLinkColumns: FooterColumn[] = [
   },
   {
     title: "Customer & employee support",
+    Icon: Headset,
     links: [
       { label: "Help Center", href: "/resources/help-center" },
       { label: "Product documentation", href: "/resources/documentation" },
@@ -125,6 +150,7 @@ export const footerLinkColumns: FooterColumn[] = [
   },
   {
     title: "Trust, security & compliance",
+    Icon: ShieldCheck,
     links: [
       { label: "Trust Center", href: "/company/trust-center" },
       { label: "Security", href: "/product/security" },
@@ -139,6 +165,7 @@ export const footerLinkColumns: FooterColumn[] = [
   },
   {
     title: "Company & ecosystem",
+    Icon: UsersRound,
     links: [
       { label: "About Zoiko Payroll", href: "/company/about-us" },
       { label: "Zoiko Group", href: "/company/zoiko-group" },
@@ -153,6 +180,7 @@ export const footerLinkColumns: FooterColumn[] = [
   },
   {
     title: "Legal & governance",
+    Icon: Scale,
     links: [
       { label: "Legal Center", href: "/legal/legal-center" },
       { label: "Privacy Notice", href: "/legal/privacy-notice" },
@@ -188,6 +216,18 @@ export const headquarters: Headquarters[] = [
     label: "European Headquarters",
     addressLines: ["167-169 Great Portland Street", "5th Floor", "London W1W 5PF", "United Kingdom"],
     contactLabel: "Contact European Headquarters",
+    href: "/contact",
+  },
+  {
+    label: "Pan-Asian Headquarters",
+    addressLines: ["Bengaluru", "Karnataka", "India"],
+    contactLabel: "Contact Pan-Asian Headquarters",
+    href: "/contact",
+  },
+  {
+    label: "Pan-African Headquarters",
+    addressLines: ["Johannesburg", "Gauteng", "South Africa"],
+    contactLabel: "Contact Pan-African Headquarters",
     href: "/contact",
   },
 ];
