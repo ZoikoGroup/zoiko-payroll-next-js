@@ -74,7 +74,7 @@ export const navItems: NavItem[] = [
       { label: "Plans & Included Features", href: "/pricing/plans" },
       { label: "Enterprise Quote", href: "/pricing/enterprise" },
       { label: "Implementation & Onboarding", href: "/product/implementation" },
-      { label: "Pricing FAQ", href: "/pricing/faq" },
+      { label: "Pricing FAQ", href: "/pricing/faqs" },
     ],
   },
   {
@@ -82,7 +82,7 @@ export const navItems: NavItem[] = [
     columns: [
       { label: "Knowledge Base", href: "/resources" },
       { label: "Guides", href: "/resources/payroll-guides" },
-      { label: "Webinars", href: "/resources/webinars" },
+      { label: "Webinars", href: "/resources/webinars-events" },
       { label: "Product Documentation", href: "/resources/documentation" },
       { label: "Release Notes", href: "/resources/release-notes" },
       { label: "Help Center", href: "/resources/help-center" },

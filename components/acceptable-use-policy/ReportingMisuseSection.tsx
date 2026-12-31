@@ -24,7 +24,7 @@ const routingRows: RoutingRow[] = [
   {
     need: "Security vulnerability",
     routeLabel: "Responsible Disclosure",
-    href: "/resources/security-trust",
+    href: "/company/responsible-disclosure",
   },
   {
     need: "Active security incident",

@@ -55,7 +55,7 @@ export const footerLinkColumns: FooterColumn[] = [
       { label: "Mid-market organizations", href: "/solutions/mid-market-organizations" },
       { label: "International groups", href: "/solutions/international-groups" },
       { label: "Enterprise organizations", href: "/solutions/enterprise-organizations" },
-      { label: "Payroll bureaus", href: "/solutions/payroll-teams" },
+      { label: "Payroll bureaus", href: "/solutions/payroll-bureaus" },
       { label: "Finance teams", href: "/solutions/finance-teams" },
       { label: "HR and people teams", href: "/solutions/hr-teams" },
       { label: "Multi-entity organizations", href: "/solutions/multi-entity" },

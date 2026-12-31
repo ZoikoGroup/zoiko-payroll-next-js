@@ -31,7 +31,7 @@ const paths = [
     initial: "V",
     title: "Report a vulnerability",
     description: "Responsible Disclosure — immediate, protected route.",
-    href: "/product/security",
+    href: "/company/responsible-disclosure",
   },
 ];
 

@@ -61,7 +61,7 @@ const alertNotices: AlertNotice[] = [
   {
     prefix: "Security vulnerability",
     linkText: "Responsible Disclosure",
-    href: "/company/trust-center",
+    href: "/company/responsible-disclosure",
   },
   {
     prefix: "Legal notice / subpoena",
