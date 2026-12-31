@@ -338,7 +338,7 @@ export const megaMenus: Record<string, MegaMenu> = {
           },
           {
             title: "Pricing FAQ",
-            href: "/pricing/faq",
+            href: "/pricing/faqs",
             icon: <InfoIcon className="h-4 w-4" />,
           },
         ],
@@ -353,7 +353,7 @@ export const megaMenus: Record<string, MegaMenu> = {
       title: "Find the right Plan",
       bullets: ["Compare features", "Plan your setup", "Request a quote"],
       linkLabel: "Get a Quote",
-      href: "/pricing/quote",
+      href: "/pricing/enterprise",
       image: "/images/navbar/4.png",
     },
     footer: {
@@ -386,7 +386,7 @@ export const megaMenus: Record<string, MegaMenu> = {
           },
           {
             title: "Webinars",
-            href: "/resources/webinars",
+            href: "/resources/webinars-events",
             icon: <ClockIcon className="h-4 w-4" />,
           },
         ],

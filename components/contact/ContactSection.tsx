@@ -62,7 +62,7 @@ export default function ContactSection() {
                 <p>
                   Security concern?{" "}
                   <Link
-                    href="/company/trust-center"
+                    href="/company/responsible-disclosure"
                     className="font-bold text-[#7FC1EE] hover:underline"
                   >
                     Use Responsible Disclosure →

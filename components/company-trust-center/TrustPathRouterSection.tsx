@@ -77,7 +77,7 @@ const paths = [
       "Goes directly to Responsible Disclosure — never to a general sales or contact form.",
     owner: "Responsible Disclosure",
     linkLabel: "Report",
-    href: "/company/trust-center",
+    href: "/company/responsible-disclosure",
     priority: true,
   },
 ];

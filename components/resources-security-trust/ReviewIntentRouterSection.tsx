@@ -51,7 +51,7 @@ const intents = [
   {
     intent: "Report a vulnerability",
     destination: "Responsible Disclosure",
-    href: "/product/security",
+    href: "/company/responsible-disclosure",
   },
 ];
 
